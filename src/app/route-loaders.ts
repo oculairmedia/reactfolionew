@@ -20,3 +20,5 @@ export const loadPrivacy: LazyComponentLoader = () =>
   import("../pages/privacy").then((m) => ({ default: m.Privacy }));
 export const loadTerms: LazyComponentLoader = () =>
   import("../pages/terms").then((m) => ({ default: m.Terms }));
+export const loadNotFound: LazyComponentLoader = () =>
+  import("../pages/notfound").then((m) => ({ default: m.NotFound }));

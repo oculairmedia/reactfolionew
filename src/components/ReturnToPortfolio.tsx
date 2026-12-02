@@ -4,8 +4,12 @@ import { motion } from 'framer-motion';
 import { uiText } from '../content_option';
 import './ReturnToPortfolio.css';
 import { createPortal } from 'react-dom';
+import { useIsClient } from '../hooks/useIsClient';
 
 const ReturnToPortfolio = () => {
+  // Portals need document.body, which doesn't exist during prerender.
+  const isClient = useIsClient();
+  if (!isClient) return null;
   return createPortal(
     <motion.div
       className="return-button-container"

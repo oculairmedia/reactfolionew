@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, Navigate, Link } from "@tanstack/react-router";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "./Seo";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import { meta } from "../content_option";
@@ -26,8 +26,12 @@ function getLocalProject(slug: string): Project | null {
 
 const DynamicProjectPage = () => {
   const { slug } = useParams({ strict: false });
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Seed from the bundled content so the prerendered HTML (and its head tags)
+  // carries the full project; the CMS fetch below refreshes it on the client.
+  const [project, setProject] = useState<Project | null>(() =>
+    getLocalProject(slug as string),
+  );
+  const [loading, setLoading] = useState(() => !getLocalProject(slug as string));
   const [notFound, setNotFound] = useState(false);
 
   const videoRefs = useRef<HTMLVideoElement[]>([]);
@@ -37,7 +41,7 @@ const DynamicProjectPage = () => {
 
     const fetchProject = async () => {
       try {
-        setLoading(true);
+        if (!getLocalProject(slug as string)) setLoading(true);
         setNotFound(false);
         const projectData = await getProjectById(slug as string);
 
@@ -77,7 +81,7 @@ const DynamicProjectPage = () => {
 
   if (loading) {
     return (
-      <HelmetProvider>
+      <>
         <div className="container mx-auto max-w-7xl px-4 py-8">
           {/* Breadcrumb Skeleton */}
           <div className="breadcrumbs mb-8">
@@ -123,7 +127,7 @@ const DynamicProjectPage = () => {
             </span>
           </div>
         </div>
-      </HelmetProvider>
+      </>
     );
   }
 
@@ -543,17 +547,15 @@ const DynamicProjectPage = () => {
   };
 
   return (
-    <HelmetProvider>
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>
-          {project.title} | {meta.title}
-        </title>
-        <meta
-          name="description"
-          content={project.subtitle || meta.description}
-        />
-      </Helmet>
+    <>
+      <Seo
+        title={project.title}
+        path={`/projects/${slug}`}
+        description={project.subtitle || meta.description}
+        image={project.hero?.poster || project.hero?.image || undefined}
+        type="article"
+        schema={[{ "@context": "https://schema.org", "@type": "CreativeWork", name: project.title, description: project.subtitle || undefined, url: `https://www.emmanuelu.com/projects/${slug}`, image: project.hero?.poster || project.hero?.image || undefined, creator: { "@type": "Person", name: "Emmanuel Umukoro", url: "https://www.emmanuelu.com/" } }]}
+      />
 
       {/* Breadcrumbs - only show if no hero */}
       {!project.hero && (
@@ -634,7 +636,7 @@ const DynamicProjectPage = () => {
         {renderDetails()}
         <ReturnToPortfolio />
       </motion.div>
-    </HelmetProvider>
+    </>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo, personSchema } from "../../components/Seo";
 import {
   meta,
   dataabout as fallbackAbout,
@@ -38,14 +38,10 @@ export const About = () => {
   }, []);
 
   return (
-    <HelmetProvider>
+    <>
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
-          <Helmet>
-            <meta charSet="utf-8" />
-            <title>About | {meta.title}</title>
-            <meta name="description" content={meta.description} />
-          </Helmet>
+          <Seo title="About" path="/about" type="profile" description="About Emmanuel Umukoro, a designer and creative technologist in Georgetown, Ontario, and founder of Oculair Media." schema={[personSchema]} />
 
           <div className="animate-[fadeIn_0.3s_ease_forwards]">
             {/* Header */}
@@ -304,6 +300,6 @@ export const About = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

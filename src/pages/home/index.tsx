@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, memo, useCallback } from "react";
 import "./style.css";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo, personSchema } from "../../components/Seo";
 import Typewriter from "typewriter-effect";
 import { useIsClient } from "../../hooks/useIsClient";
 import {
@@ -169,13 +169,9 @@ export const Home = () => {
   }, []);
 
   return (
-    <HelmetProvider>
+    <>
       <section id="home" className="home-section">
-        <Helmet>
-          <meta charSet="utf-8" />
-          <title>{meta.title}</title>
-          <meta name="description" content={meta.description} />
-        </Helmet>
+        <Seo path="/" schema={[personSchema, { "@context": "https://schema.org", "@type": "WebSite", name: "Emmanuel Umukoro", url: "https://www.emmanuelu.com/" }]} />
 
         {/* Hero Section */}
         <div className="hero-container">
@@ -203,9 +199,9 @@ export const Home = () => {
           <div className="hero-content">
             <div className="hero-text">
               {/* Subtitle */}
-              <h2 className="hero-subtitle animate-fade-in-up">
+              <h1 className="hero-subtitle animate-fade-in-up">
                 {introdata.title}
-              </h2>
+              </h1>
 
               {/* Typewriter Title */}
               <div className="hero-typewriter animate-fade-in-up delay-1">
@@ -353,6 +349,6 @@ export const Home = () => {
           </div>
         </div>
       </motion.section>
-    </HelmetProvider>
+    </>
   );
 };

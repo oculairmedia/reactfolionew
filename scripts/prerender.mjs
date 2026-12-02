@@ -18,7 +18,18 @@ const STATIC_ROUTES = [
   "/terms",
 ];
 
-const ROUTES_TO_PRERENDER = STATIC_ROUTES;
+// Project pages render from the bundled JSON in src/content/projects, so they
+// can be prerendered with full content and per-project head tags.
+const PROJECT_ROUTES = fs
+  .readdirSync(path.join(__dirname, "..", "src", "content", "projects"))
+  .filter((f) => f.endsWith(".json"))
+  .map((f) => `/projects/${f.replace(/\.json$/, "")}`);
+
+// Rendered by the catch-all route; written to build/404.html, which Vercel
+// serves with a real 404 status for unknown paths.
+const NOT_FOUND_ROUTE = "/404";
+
+const ROUTES_TO_PRERENDER = [...STATIC_ROUTES, ...PROJECT_ROUTES, NOT_FOUND_ROUTE];
 
 async function prerender() {
   const templatePath = path.join(BUILD_DIR, "index.html");
@@ -65,7 +76,9 @@ async function prerender() {
         page = page.replace("<!--head-tags-->", "");
       }
 
-      if (url === "/") {
+      if (url === NOT_FOUND_ROUTE) {
+        fs.writeFileSync(path.join(BUILD_DIR, "404.html"), page);
+      } else if (url === "/") {
         fs.writeFileSync(path.join(BUILD_DIR, "index.html"), page);
       } else {
         const dir = path.join(BUILD_DIR, url.slice(1));
@@ -81,6 +94,19 @@ async function prerender() {
       console.error(`  ${url} — FAILED (falling back to empty shell):`, err.message);
     }
   }
+
+  // Sitemap is generated from the same route list so it can't drift from
+  // what actually exists (the hand-written one listed /contact, which has no
+  // route, and a stale project slug).
+  const SITE = "https://www.emmanuelu.com";
+  const urls = [...STATIC_ROUTES, ...PROJECT_ROUTES]
+    .map((u) => `  <url><loc>${SITE}${u === "/" ? "/" : u}</loc></url>`)
+    .join("\n");
+  fs.writeFileSync(
+    path.join(BUILD_DIR, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
+  console.log(`  sitemap.xml — ${STATIC_ROUTES.length + PROJECT_ROUTES.length} URLs`);
 
   console.log("\nPrerender complete.\n");
 }

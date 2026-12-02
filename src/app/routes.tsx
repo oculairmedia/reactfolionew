@@ -19,6 +19,7 @@ import {
   loadLinks,
   loadPrivacy,
   loadTerms,
+  loadNotFound,
 } from "./route-loaders";
 
 type Loader = () => Promise<{ default: React.ComponentType }>;
@@ -62,6 +63,7 @@ function lazyPage(loader: Loader): PreloadableComponent {
 }
 
 const Home = lazyPage(loadHome);
+const NotFound = lazyPage(loadNotFound);
 const Portfolio = lazyPage(loadPortfolio);
 const About = lazyPage(loadAbout);
 const Blog = lazyPage(loadBlog);
@@ -141,7 +143,7 @@ const termsRoute = createRoute({
 const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "*",
-  component: Home,
+  component: NotFound,
 });
 
 const routeTree = rootRoute.addChildren([
@@ -157,7 +159,12 @@ const routeTree = rootRoute.addChildren([
   notFoundRoute,
 ]);
 
-export const router = createRouter({ routeTree });
+export const router = createRouter({
+  routeTree,
+  // TanStack uses "$" for splats, so the "*" route never matched; unknown URLs
+  // fell through to the router's bare "Not Found" text.
+  defaultNotFoundComponent: NotFound,
+});
 
 export {
   loadHome,

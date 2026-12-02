@@ -94,8 +94,24 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/blog/:slug",
       "destination": "/index.html"
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/#contact-footer",
+      "permanent": true
+    },
+    {
+      "source": "/projects/super-burgers-fries",
+      "destination": "/projects/super-burgers",
+      "permanent": true
     }
   ]
 }
