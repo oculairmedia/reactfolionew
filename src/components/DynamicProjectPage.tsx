@@ -41,7 +41,11 @@ const DynamicProjectPage = () => {
 
     const fetchProject = async () => {
       try {
-        if (!getLocalProject(slug as string)) setLoading(true);
+        // The router keeps this component mounted across /projects/a -> /projects/b,
+        // so swap to the new slug's bundled content (or the skeleton) right away.
+        const local = getLocalProject(slug as string);
+        setProject(local);
+        setLoading(!local);
         setNotFound(false);
         const projectData = await getProjectById(slug as string);
 

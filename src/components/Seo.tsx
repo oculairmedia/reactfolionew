@@ -56,7 +56,8 @@ export const Seo = ({
       <meta name="twitter:image" content={image} />
       {schema.map((s, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(s)}
+          {/* Escape "<" so CMS text can never close the script tag early. */}
+          {JSON.stringify(s).replace(/</g, "\\u003c")}
         </script>
       ))}
     </Helmet>

@@ -96,10 +96,6 @@
     {
       "source": "/blog/:slug",
       "destination": "/index.html"
-    },
-    {
-      "source": "/projects/:slug",
-      "destination": "/index.html"
     }
   ],
   "redirects": [
