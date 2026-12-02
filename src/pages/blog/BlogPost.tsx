@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Helmet } from "react-helmet-async";
 import { useParams, Link, useNavigate } from "@tanstack/react-router";
 import { meta } from "../../content_option";
 import { getPostBySlug, isGhostConfigured } from "../../services/ghostApi";
@@ -313,7 +313,7 @@ export const BlogPost: React.FC = () => {
   // Loading State
   if (loading) {
     return (
-      <HelmetProvider>
+      <>
         <div className="min-h-screen bg-base-100">
           <div className="container mx-auto max-w-7xl px-4 py-8">
             <Helmet>
@@ -353,14 +353,14 @@ export const BlogPost: React.FC = () => {
             </div>
           </div>
         </div>
-      </HelmetProvider>
+      </>
     );
   }
 
   // Error or Not Found State
   if (!isGhostConfigured || error || !post) {
     return (
-      <HelmetProvider>
+      <>
         <div className="min-h-screen bg-base-100">
           <div className="container mx-auto max-w-7xl px-4 py-8">
             <Helmet>
@@ -398,13 +398,13 @@ export const BlogPost: React.FC = () => {
             </div>
           </div>
         </div>
-      </HelmetProvider>
+      </>
     );
   }
 
   // Post Content
   return (
-    <HelmetProvider>
+    <>
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
           <Helmet>
@@ -529,6 +529,6 @@ export const BlogPost: React.FC = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

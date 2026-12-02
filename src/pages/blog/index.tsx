@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import { Link } from "@tanstack/react-router";
 import { meta } from "../../content_option";
 import { getPosts, isGhostConfigured } from "../../services/ghostApi";
@@ -45,17 +45,10 @@ export const Blog: React.FC = () => {
   };
 
   return (
-    <HelmetProvider>
+    <>
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
-          <Helmet>
-            <meta charSet="utf-8" />
-            <title>Blog | {meta.title}</title>
-            <meta
-              name="description"
-              content="Read the latest articles and insights"
-            />
-          </Helmet>
+          <Seo title="Blog" path="/blog" description="Articles and notes from Emmanuel Umukoro on design, creative technology and building with AI." />
 
           {/* Breadcrumbs */}
           <div className="breadcrumbs text-sm mb-6 pt-20">
@@ -234,6 +227,6 @@ export const Blog: React.FC = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

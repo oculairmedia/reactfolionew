@@ -1,6 +1,6 @@
 import React from "react";
 import "./style.css";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import { Link } from "@tanstack/react-router";
 import { meta } from "../../content_option";
 import {
@@ -75,11 +75,8 @@ const LinkCard: React.FC<LinkCardProps> = ({
 
 export const Links: React.FC = () => {
   return (
-    <HelmetProvider>
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Links | {meta.title}</title>
-      </Helmet>
+    <>
+      <Seo title="Links" path="/links" description="Find Emmanuel Umukoro elsewhere: portfolio, social profiles and projects." />
 
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
@@ -172,6 +169,6 @@ export const Links: React.FC = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

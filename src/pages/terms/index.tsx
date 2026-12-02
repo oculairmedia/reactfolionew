@@ -1,16 +1,12 @@
 import React from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import { Link } from "@tanstack/react-router";
 import { meta } from "../../content_option";
 
 export const Terms: React.FC = () => {
   return (
-    <HelmetProvider>
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Terms of Service | {meta.title}</title>
-        <meta name="description" content="Terms of service for Emmanuel Umukoro's personal applications and services." />
-      </Helmet>
+    <>
+      <Seo title="Terms of Service" path="/terms" description="Terms of service for Emmanuel Umukoro's personal applications and services." />
 
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
@@ -111,6 +107,6 @@ export const Terms: React.FC = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

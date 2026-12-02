@@ -1,15 +1,11 @@
 import React from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import { meta } from "../../content_option";
 
 export const Privacy: React.FC = () => {
   return (
-    <HelmetProvider>
-      <Helmet>
-        <meta charSet="utf-8" />
-        <title>Privacy Policy | {meta.title}</title>
-        <meta name="description" content="Privacy policy for Emmanuel Umukoro's personal applications and services." />
-      </Helmet>
+    <>
+      <Seo title="Privacy Policy" path="/privacy" description="Privacy policy for Emmanuel Umukoro's personal applications and services." />
 
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
@@ -113,6 +109,6 @@ export const Privacy: React.FC = () => {
           </div>
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

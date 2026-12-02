@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import * as emailjs from "emailjs-com";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import { meta, contactConfig, contactPage } from "../../content_option";
 import type { ContactFormData } from "../../types";
 
@@ -77,13 +77,9 @@ export const ContactUs: React.FC = () => {
   };
 
   return (
-    <HelmetProvider>
+    <>
       <div className="container mx-auto max-w-7xl px-2 md:px-4 py-8">
-        <Helmet>
-          <meta charSet="utf-8" />
-          <title>{meta.title} | Contact</title>
-          <meta name="description" content={meta.description} />
-        </Helmet>
+        <Seo title="Contact" path="/contact" description="Get in touch with Emmanuel Umukoro about design, creative technology and collaboration." />
 
         {/* Loading Bar */}
         {formData.loading && (
@@ -222,6 +218,6 @@ export const ContactUs: React.FC = () => {
           100% { transform: translateX(100%); }
         }
       `}</style>
-    </HelmetProvider>
+    </>
   );
 };

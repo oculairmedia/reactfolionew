@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Helmet, HelmetProvider } from "react-helmet-async";
+import { Seo } from "../../components/Seo";
 import {
   meta,
   portfolioPage,
@@ -27,14 +27,10 @@ export const Portfolio: React.FC = () => {
   }, []);
 
   return (
-    <HelmetProvider>
+    <>
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
-          <Helmet>
-            <meta charSet="utf-8" />
-            <title>Portfolio | {meta.title}</title>
-            <meta name="description" content={meta.description} />
-          </Helmet>
+          <Seo title="Portfolio" path="/portfolio" description="Selected brand, web, motion and interactive work by Emmanuel Umukoro: Voices Unheard, Aquatic Resonance, Branton and more." />
 
           {dataportfolio.length === 0 ? (
             <div className="col-span-full text-center py-16">
@@ -72,6 +68,6 @@ export const Portfolio: React.FC = () => {
           )}
         </div>
       </div>
-    </HelmetProvider>
+    </>
   );
 };

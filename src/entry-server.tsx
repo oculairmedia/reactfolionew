@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { HelmetProvider } from "react-helmet-async";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import {
   createMemoryHistory,
   createRouter,
@@ -17,6 +17,7 @@ import Headermain from "./header";
 import { ContactFooter } from "./components/ContactFooter";
 import { Socialicons } from "./components/socialicons";
 import { Home } from "./pages/home";
+import { NotFound } from "./pages/notfound";
 import { Portfolio } from "./pages/portfolio";
 import { About } from "./pages/about";
 import { Blog } from "./pages/blog";
@@ -105,7 +106,7 @@ const termsRoute = createRoute({
 const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "*",
-  component: () => <Home />,
+  component: () => <NotFound />,
 });
 
 const routeTree = rootRoute.addChildren([
@@ -128,7 +129,7 @@ export async function render(
   // `router.update()` AFTER construction (not in the constructor), and
   // `attachRouterServerSsrUtils` must be called before `router.load()` so
   // the server-side render path can dehydrate state for hydration.
-  const router = createRouter({ routeTree });
+  const router = createRouter({ routeTree, defaultNotFoundComponent: NotFound });
 
   attachRouterServerSsrUtils({ router, manifest: undefined });
 
@@ -140,9 +141,10 @@ export async function render(
   await router.load();
   await router.serverSsr?.dehydrate();
 
+  const helmetContext: { helmet?: HelmetServerState } = {};
   const html = renderToString(
     <React.StrictMode>
-      <HelmetProvider>
+      <HelmetProvider context={helmetContext}>
         <ToastProvider>
           <RouterServer router={router} />
         </ToastProvider>
@@ -150,5 +152,10 @@ export async function render(
     </React.StrictMode>,
   );
 
-  return { html, head: "" };
+  const h = helmetContext.helmet;
+  const head = h
+    ? [h.title, h.meta, h.link, h.script].map((t) => t.toString()).join("\n")
+    : "";
+
+  return { html, head };
 }
