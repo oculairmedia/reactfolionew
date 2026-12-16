@@ -66,7 +66,6 @@ export function installAnalytics() {
   // Scroll depth on project pages: 25 / 50 / 75 / 100, once each per page view.
   let marks = new Set<number>();
   let lastPath = window.location.pathname;
-  let started = performance.now();
   const onScroll = () => {
     const project = currentProject();
     if (!project) return;
@@ -83,19 +82,30 @@ export function installAnalytics() {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Time spent reading a project, sent when leaving it.
+  // Visible reading time per project. Hidden time is excluded and each interval is
+  // reported once: hiding the tab flushes what has accumulated, then the clock pauses.
+  let visibleMs = 0;
+  let resumedAt: number | null = document.visibilityState === 'visible' ? performance.now() : null;
+  const pause = () => { if (resumedAt !== null) { visibleMs += performance.now() - resumedAt; resumedAt = null; } };
+  const resume = () => { if (resumedAt === null) resumedAt = performance.now(); };
   const flushRead = () => {
     const m = lastPath.match(/^\/projects\/([^/]+)/);
-    if (!m) return;
-    const seconds = Math.round((performance.now() - started) / 1000);
-    if (seconds >= 3) track('project_read', { project: m[1], seconds, depth: Math.max(0, ...marks) });
+    pause();
+    if (m) {
+      const seconds = Math.round(visibleMs / 1000);
+      if (seconds >= 3) {
+        track('project_read', { project: m[1], seconds, depth: Math.max(0, ...marks) });
+        visibleMs = 0; // consume what was reported; sub-threshold time keeps accumulating
+      }
+    }
   };
   const onRoute = () => {
     if (window.location.pathname === lastPath) return;
     flushRead();
     lastPath = window.location.pathname;
-    started = performance.now();
+    visibleMs = 0;
     marks = new Set();
+    if (document.visibilityState === 'visible') resume();
   };
   for (const method of ['pushState', 'replaceState'] as const) {
     const original = history[method];
@@ -106,7 +116,10 @@ export function installAnalytics() {
     } as History['pushState'];
   }
   window.addEventListener('popstate', onRoute);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushRead(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushRead();
+    else resume();
+  });
 
   // Videos in case studies: first play only.
   document.addEventListener('play', (e) => {

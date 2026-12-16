@@ -21,7 +21,8 @@ export const ContactFooter = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormdata({ ...formData, loading: true });
-    track("contact_submit", { from: window.location.pathname });
+    const from = window.location.pathname;
+    track("contact_submit", { from });
 
     const templateParams = {
       from_name: formData.email,
@@ -39,7 +40,7 @@ export const ContactFooter = () => {
       )
       .then(
         () => {
-          track("contact_success", { from: window.location.pathname });
+          track("contact_success", { from });
           // Show success toast
           addToast(
             contactPage.successMessage || "Message sent successfully!",
@@ -58,7 +59,7 @@ export const ContactFooter = () => {
           });
         },
         (error: { text: string }) => {
-          track("contact_error", { from: window.location.pathname });
+          track("contact_error", { from });
           // Show error toast
           addToast(`Failed to send message: ${error.text}`, "error", 7000);
           setFormdata({

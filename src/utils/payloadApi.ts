@@ -106,8 +106,9 @@ export async function getPortfolioItems(options: PayloadQueryOptions = {}): Prom
   const items = ((data.docs || []) as PortfolioItem[]).map(withCompressedPortfolioMedia).map(withLocalMedia);
   if (options.page && options.page > 1) return items;
   // Keep the locally authored feature in place after the CMS refresh.
-  const featured = items.filter(item => item.id !== baken.id && item.link !== baken.link && item.slug !== baken.id);
-  featured.unshift(baken);
+  const isBaken = (item: PortfolioItem) => item.id === baken.id || item.link === baken.link || item.slug === baken.id;
+  const pinned = items.find(isBaken) || (baken as PortfolioItem);
+  const featured = [pinned, ...items.filter(item => !isBaken(item))];
   return options.limit ? featured.slice(0, limit) : featured;
 }
 

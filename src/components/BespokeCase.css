@@ -34,7 +34,8 @@
 .bcCoverMedia { position: absolute; inset: 0; z-index: -2; }
 .bcCover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--panel) 92%, transparent) 0%, color-mix(in srgb, var(--panel) 40%, transparent) 45%, transparent 75%); }
 .bcCoverText { align-self: end; width: var(--wrap); margin: 0 auto; padding: calc(64px + 64px) 0 clamp(40px, 5vw, 72px); }
-.bcKicker { margin: 0 0 18px !important; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--accent); }
+.bcKicker { margin: 0 0 18px !important; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: inherit; opacity: .9; display: flex; align-items: center; gap: 10px; }
+.bcKicker::before { content: ''; width: 22px; height: 2px; background: var(--accent); flex: none; }
 .bcCover h1 { font-size: clamp(52px, 8.4vw, 140px); line-height: .94; max-width: 14ch; }
 .bcLede { max-width: 38ch; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; opacity: .92; }
 .bcFacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid color-mix(in srgb, var(--panel-ink) 22%, transparent); background: var(--panel); }

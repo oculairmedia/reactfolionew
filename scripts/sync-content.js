@@ -204,7 +204,7 @@ const SYNC_MAP = {
       date: item.date || item.createdAt || ''
     }),
     itemFilename: (item) => `${item.id}.json`,
-    localMedia: ['hero', 'gallery', 'metadata', 'link', 'github']
+    localMedia: ['hero', 'gallery', 'link', 'github']
   }
 };
 

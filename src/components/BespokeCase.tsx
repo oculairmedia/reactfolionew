@@ -19,11 +19,11 @@ function Media({ src, alt, poster, className = '' }: { src?: string; alt: string
     return <video className={`bcMedia ${className}`} src={src} poster={poster} autoPlay muted loop playsInline aria-label={alt} />;
   }
   return <img className={`bcMedia ${className} ${small ? 'bcMedia--small' : ''}`} src={src} alt={alt} loading="lazy"
-    onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth && i.naturalWidth < 700) setSmall(true); }} />;
+    onLoad={(e) => { const i = e.currentTarget; setSmall(Boolean(i.naturalWidth) && i.naturalWidth < 700); }} />;
 }
 
 export function hasTreatment(slug: string) {
-  return Boolean(treatments[slug]);
+  return Object.prototype.hasOwnProperty.call(treatments, slug);
 }
 
 export default function BespokeCase({ slug, project }: { slug: string; project: Project }) {

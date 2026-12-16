@@ -70,7 +70,7 @@ const DynamicProjectPage = () => {
         if (projectData) {
           // The CMS owns the text; curated media (hi-res masters, posters, local stills)
           // lives in the bundled content, so keep it when both exist.
-          setProject(local ? { ...projectData, hero: local.hero, gallery: local.gallery, metadata: local.metadata ?? projectData.metadata } : projectData);
+          setProject(local ? { ...projectData, hero: local.hero, gallery: local.gallery } : projectData);
         } else {
           const localProject = getLocalProject(slug as string);
           if (localProject) {

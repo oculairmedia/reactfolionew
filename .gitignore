@@ -39,6 +39,9 @@ docker-compose.override.yml
 # Build artifacts
 bundle-analysis.*
 *.mp4
+# Curated, web-encoded portfolio media is served from the build
+!public/hires/*.mp4
+!public/selected/*.mp4
 
 # Logs
 *.log
