@@ -25,14 +25,14 @@
     color-scheme: dark;
 
     /* Base colors - matching existing brutalist design */
-    --color-base-100: oklch(7% 0 0); /* #0a0a0a */
-    --color-base-200: oklch(12% 0 0); /* slightly lighter */
-    --color-base-300: oklch(18% 0 0); /* even lighter */
+    --color-base-100: oklch(14% 0 0);
+    --color-base-200: oklch(18% 0 0);
+    --color-base-300: oklch(22% 0 0);
     --color-base-content: oklch(100% 0 0); /* #fff */
 
     /* Primary - using white for brutalist contrast */
     --color-primary: oklch(100% 0 0); /* #fff */
-    --color-primary-content: oklch(7% 0 0); /* #0a0a0a */
+    --color-primary-content: oklch(14% 0 0);
 
     /* Secondary - inverted */
     --color-secondary: oklch(50% 0 0); /* mid gray */
@@ -84,7 +84,7 @@
     --color-base-100: oklch(96% 0.01 90); /* #f5f5f0 */
     --color-base-200: oklch(92% 0.01 90);
     --color-base-300: oklch(88% 0.01 90);
-    --color-base-content: oklch(7% 0 0); /* #0a0a0a */
+    --color-base-content: oklch(14% 0 0);
 
     /* Primary - using black for brutalist contrast */
     --color-primary: oklch(7% 0 0);

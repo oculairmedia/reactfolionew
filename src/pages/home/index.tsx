@@ -13,7 +13,7 @@ import {
 import { getHomeIntro, getPortfolioItems } from "../../utils/payloadApi";
 import { Link } from "@tanstack/react-router";
 import PortfolioItem from "../../components/PortfolioItem";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa";
 import {
   usePrefetchCriticalData,
@@ -89,20 +89,17 @@ PortfolioGridSkeleton.displayName = "PortfolioGridSkeleton";
 
 export const Home = () => {
   const isClient = useIsClient();
-  const [videoLoaded, setVideoLoaded] = useState(false);
   const [introdata, setIntroData] = useState<TransformedIntroData>(fallbackIntro);
   const [dataportfolio, setDataPortfolio] = useState<PortfolioItemType[]>(
-    fallbackPortfolio.slice(0, 3),
+    fallbackPortfolio.slice(0, 5),
   );
-  const { scrollYProgress } = useScroll();
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const [homeIntroData, portfolioData] = await Promise.all([
           getHomeIntro(),
-          getPortfolioItems({ limit: 3 }),
+          getPortfolioItems({ limit: 5 }),
         ]);
 
         const transformedIntroData: TransformedIntroData = {
@@ -182,13 +179,12 @@ export const Home = () => {
               muted
               loop
               playsInline
-              onLoadedData={() => setVideoLoaded(true)}
-              className={`hero-video ${videoLoaded ? "loaded" : ""}`}
+              className="hero-video"
               preload="auto"
-              poster="https://oculair.b-cdn.net/media/portfolio-aquatic-resonance-poster.jpg"
+              poster="/selected/aquatic-resonance.webp"
             >
               <source
-                src="https://oculair.b-cdn.net/media/portfolio-aquatic-resonance-preview.mp4"
+                src="/selected/aquatic.mp4"
                 type="video/mp4"
               />
               Your browser does not support the video tag.
@@ -234,7 +230,7 @@ export const Home = () => {
                   {...portfolioHoverHandlers}
                   onClick={handlePortfolioClick}
                 >
-                  <button className="btn btn-primary">
+                  <button className="btn btn-primary" data-umami-event="home_cta" data-umami-event-target="portfolio">
                     {uiText.myPortfolio}
                   </button>
                 </Link>
@@ -247,7 +243,7 @@ export const Home = () => {
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
-                  <button className="btn btn-outline">
+                  <button className="btn btn-outline" data-umami-event="home_cta" data-umami-event-target="contact">
                     {uiText.contactMe}
                   </button>
                 </a>
@@ -280,18 +276,13 @@ export const Home = () => {
       <motion.section
         id="portfolio"
         className="portfolio-section"
-        style={isClient ? { opacity } : {}}
       >
         <div className="portfolio-container">
-          {/* Section Header */}
-          <div className="text-center mb-10">
-            <span className="badge badge-primary badge-lg font-mono text-xs uppercase tracking-wider mb-4">
-              Selected Work
-            </span>
-            <h2 className="portfolio-title">{uiText.featuredProjects}</h2>
-            <p className="font-mono text-sm text-base-content/50 uppercase tracking-wider max-w-xl mx-auto">
-              A curated selection of recent projects showcasing my expertise in
-              creative technology and immersive experiences
+          <div className="portfolio-head">
+            <h2 className="portfolio-title">Selected work</h2>
+            <p className="portfolio-intro">
+              Products, identities and moving image, from brand systems for
+              local businesses to software I design and build myself.
             </p>
           </div>
 
@@ -328,7 +319,7 @@ export const Home = () => {
               {...portfolioHoverHandlers}
               onClick={handlePortfolioClick}
             >
-              <button className="btn btn-primary btn-lg gap-2">
+              <button className="btn btn-primary btn-lg gap-2" data-umami-event="home_cta" data-umami-event-target="all_projects">
                 {uiText.viewAllProjects}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

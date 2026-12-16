@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Baken characters</title>
+  <style>
+    body{margin:0;display:flex;background:transparent;overflow:hidden}
+    button{display:block;background:none;border:0;padding:0;cursor:pointer;width:25%}
+    button:focus-visible{outline:2px solid white;outline-offset:-3px}
+    canvas{display:block;width:100%;aspect-ratio:1}
+    body:not(.ready){visibility:hidden}
+    body.ready{background:#13212d}
+  </style>
+</head>
+<body>
+  <button aria-label="Meridian"><canvas width="400" height="400" data-rive-mascot data-shape="blob" data-color="#1E7BF0" data-state="idle"></canvas></button>
+  <button aria-label="Builder"><canvas width="400" height="400" data-rive-mascot data-shape="triangle" data-color="#FF6A1A" data-state="working"></canvas></button>
+  <button aria-label="Planner"><canvas width="400" height="400" data-rive-mascot data-shape="roundedSquare" data-color="#1DA34A" data-state="thinking"></canvas></button>
+  <button aria-label="Archivist"><canvas width="400" height="400" data-rive-mascot data-shape="circle" data-color="#E5484D" data-state="idle"></canvas></button>
+  <script type="module">
+    // Use the same Rive host as baken.ca, scoped to this frame's lifecycle.
+    import { initRiveHost } from './host.js';
+    const observer = new MutationObserver(() => {
+      if (document.querySelectorAll('canvas.rive-ready').length === 4) {
+        document.body.classList.add('ready');
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { subtree:true, attributes:true, attributeFilter:['class'] });
+    initRiveHost();
+  </script>
+</body>
+</html>

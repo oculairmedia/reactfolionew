@@ -5,6 +5,7 @@ import App from "./app/App";
 import { router } from "./app/routes";
 import { ErrorBoundary } from "./components/ErrorBoundary/ErrorBoundary";
 import "./index.css";
+import { installAnalytics } from "./utils/analytics";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
@@ -56,6 +57,8 @@ if (markupMatchesUrl) {
   html.removeAttribute("data-prerendered");
   ReactDOM.createRoot(rootElement).render(app);
 }
+
+installAnalytics();
 
 if (import.meta.env.DEV) {
   import("vibe-kanban-web-companion").then(({ VibeKanbanWebCompanion }) => {

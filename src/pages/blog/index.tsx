@@ -47,11 +47,11 @@ export const Blog: React.FC = () => {
   return (
     <>
       <div className="min-h-screen bg-base-100">
-        <div className="container mx-auto max-w-7xl px-4 py-8">
+        <div className="page-shell page-blog">
           <Seo title="Blog" path="/blog" description="Articles and notes from Emmanuel Umukoro on design, creative technology and building with AI." />
 
           {/* Breadcrumbs */}
-          <div className="breadcrumbs text-sm mb-6 pt-20">
+          <div className="breadcrumbs text-sm mb-6">
             <ul>
               <li>
                 <Link
@@ -99,7 +99,7 @@ export const Blog: React.FC = () => {
 
           <div className="animate-[fadeIn_0.3s_ease_forwards]">
             {/* Header */}
-            <div className="mb-10">
+            <div className="page-heading">
               <div className="lg:w-2/3">
                 <h1 className="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-base-content mb-4">
                   Blog

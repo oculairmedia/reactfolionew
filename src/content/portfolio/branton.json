@@ -2,9 +2,9 @@
   "id": "branton",
   "title": "Branton",
   "img": "https://oculair.b-cdn.net/media/portfolio-branton-preview.mp4",
-  "poster": "https://oculair.b-cdn.net/media/portfolio-branton-poster.jpg",
   "isVideo": true,
-  "description": "Elevating brand presence for a London-based design firm with industrial clientele through innovative visual treatments.",
+  "poster": "https://oculair.b-cdn.net/media/portfolio-branton-poster.jpg",
+  "description": "Procedural brand visuals in Houdini for a London design firm with industrial clients.",
   "link": "/projects/branton",
   "order": 999,
   "date": "January 2021"

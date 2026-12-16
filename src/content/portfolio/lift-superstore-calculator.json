@@ -3,6 +3,7 @@
   "title": "The Lift Superstore - Interactive Height Calculator",
   "img": "https://oculair.b-cdn.net/media/final%20state.jpg",
   "isVideo": false,
+  "poster": "",
   "description": "An interactive lead generation tool combining custom Lottie animation with a guided multi-step form to help customers determine garage ceiling requirements for four-post car lifts.",
   "link": "/projects/lift-superstore-calculator",
   "order": 999,

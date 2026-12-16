@@ -1,7 +1,7 @@
 {
   "id": "super-burgers",
   "title": "Super! Burgers & Fries",
-  "subtitle": "Crafting a bold, playful brand identity for a new fast-food experience",
+  "subtitle": "Brand identity and website for a new burger restaurant in St. Catharines.",
   "description": "",
   "content": "",
   "hero": {
@@ -10,20 +10,20 @@
   },
   "sections": [
     {
-      "title": "The Challenge",
-      "content": "Super Burgers & Fries, a new fast-food restaurant in St. Catharines, needed a brand identity that would cut through the noise of a crowded market. The challenge was creating a visual language that felt fresh and energetic while communicating their commitment to quality ingredients and made-to-order food.",
+      "title": "The brief",
+      "content": "Super Burgers & Fries was opening in a crowded St. Catharines market. The brand needed to feel energetic and make it clear the food is fresh and made to order.",
       "layout": "two-column",
       "id": "6914eb20fc94d7000153cf23"
     },
     {
-      "title": "The Approach",
-      "content": "I developed a bold, playful identity centered on custom typography and vibrant colors. The logotype uses a custom-designed typeface with a subtle burger icon integrated into the letterforms—making the brand instantly recognizable while maintaining clean readability for signage.\n\nThe color palette of vibrant yellows and reds evokes energy and appetite appeal, essential for fast food. I created hand-drawn illustrations to add personality across packaging and marketing materials, giving the brand a unique voice that stands apart from corporate fast-food chains.\n\nI designed the complete visual system in Figma, then built their website in Webflow to ensure the digital experience matched the physical brand's energy and approachability.",
+      "title": "Custom type with a hidden burger",
+      "content": "The logotype is a custom typeface with a small burger built into the letters. It reads clearly on signage from a distance.\n\nThe palette uses warm yellows and reds, and hand-drawn illustrations appear on packaging and marketing. I designed the system in Figma and built the website in Webflow.",
       "layout": "two-column",
       "id": "6914eb20fc94d7000153cf24"
     },
     {
-      "title": "The Result",
-      "content": "The brand identity successfully positioned Super Burgers & Fries as a fresh alternative in the fast-food space—bold enough to grab attention, but approachable enough to feel welcoming. The custom typography and illustration system gave them a distinctive visual presence that works across all touchpoints, from storefront signage to social media.\n\nThe brand helped them establish a strong local presence and differentiate from both chain competitors and other local burger spots.",
+      "title": "In use",
+      "content": "The identity runs across the storefront, packaging, website and social media.",
       "layout": "two-column",
       "id": "6914eb20fc94d7000153cf27"
     }
