@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import * as emailjs from "emailjs-com";
+import { track } from "../../utils/analytics";
 import { Link } from "@tanstack/react-router";
 import { contactConfig, contactPage } from "../../content_option";
 import { useToast } from "../Toast";
@@ -20,6 +21,7 @@ export const ContactFooter = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormdata({ ...formData, loading: true });
+    track("contact_submit", { from: window.location.pathname });
 
     const templateParams = {
       from_name: formData.email,
@@ -37,6 +39,7 @@ export const ContactFooter = () => {
       )
       .then(
         () => {
+          track("contact_success", { from: window.location.pathname });
           // Show success toast
           addToast(
             contactPage.successMessage || "Message sent successfully!",
@@ -55,6 +58,7 @@ export const ContactFooter = () => {
           });
         },
         (error: { text: string }) => {
+          track("contact_error", { from: window.location.pathname });
           // Show error toast
           addToast(`Failed to send message: ${error.text}`, "error", 7000);
           setFormdata({
@@ -65,9 +69,14 @@ export const ContactFooter = () => {
       );
   };
 
+  const startedRef = React.useRef(false);
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      track("contact_start", { from: window.location.pathname });
+    }
     setFormdata({
       ...formData,
       [e.target.name]: e.target.value,
@@ -86,7 +95,7 @@ export const ContactFooter = () => {
         </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-4 md:px-6 lg:container">
+      <div className="contact-inner">
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Contact Info Card */}
@@ -161,7 +170,7 @@ export const ContactFooter = () => {
           <div className="col-span-1 lg:col-span-7">
             <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
               {/* Name & Email Row */}
-              <div className="grid grid-cols-2 gap-3 md:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-6">
                 <fieldset className="fieldset">
                   <legend className="fieldset-legend font-mono text-xs uppercase tracking-wider">
                     Name

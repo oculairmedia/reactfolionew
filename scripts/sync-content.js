@@ -168,7 +168,8 @@ const SYNC_MAP = {
       order: item.order || 999,
       date: item.date || item.createdAt || ''
     }),
-    itemFilename: (item) => `${item.id}.json`
+    itemFilename: (item) => `${item.id}.json`,
+    localMedia: ['img', 'isVideo', 'poster', 'link', 'order']
   },
 
   // Projects (collection)
@@ -202,7 +203,8 @@ const SYNC_MAP = {
       github: item.github || '',
       date: item.date || item.createdAt || ''
     }),
-    itemFilename: (item) => `${item.id}.json`
+    itemFilename: (item) => `${item.id}.json`,
+    localMedia: ['hero', 'gallery', 'metadata', 'link', 'github']
   }
 };
 
@@ -263,7 +265,16 @@ async function syncEndpoint(name, config) {
         const itemData = config.itemTransform(item);
         const filename = config.itemFilename(item);
         const filePath = path.join(outputDir, filename);
-        
+
+        // Media is curated in the repo (re-encoded masters, posters, local stills); the CMS
+        // owns the text. Keep committed media fields when a local file already exists.
+        if (config.localMedia && fs.existsSync(filePath)) {
+          const existing = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+          for (const key of config.localMedia) {
+            if (existing[key] !== undefined) itemData[key] = existing[key];
+          }
+        }
+
         writeJsonFile(filePath, itemData);
         count++;
       }

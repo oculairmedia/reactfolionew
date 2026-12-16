@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Seo } from "../../components/Seo";
 import {
   meta,
-  portfolioPage,
   dataportfolio as fallbackPortfolio,
 } from "../../content_option";
 import { getPortfolioItems } from "../../utils/payloadApi";
@@ -29,8 +28,8 @@ export const Portfolio: React.FC = () => {
   return (
     <>
       <div className="min-h-screen bg-base-100">
-        <div className="container mx-auto max-w-7xl px-4 py-8">
-          <Seo title="Portfolio" path="/portfolio" description="Selected brand, web, motion and interactive work by Emmanuel Umukoro: Voices Unheard, Aquatic Resonance, Branton and more." />
+        <div className="page-shell page-portfolio">
+          <Seo title="Portfolio" path="/portfolio" description="Selected product design, brand, motion and interactive work by Emmanuel Umukoro: Baken, Voices Unheard, Aquatic Resonance and more." />
 
           {dataportfolio.length === 0 ? (
             <div className="col-span-full text-center py-16">
@@ -41,17 +40,16 @@ export const Portfolio: React.FC = () => {
           ) : (
             <div className="animate-[fadeIn_0.3s_ease_forwards]">
               {/* Header */}
-              <div className="mb-10 mt-6 md:pt-6 pl-4">
-                <div className="lg:w-2/3">
-                  <h1 className="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-base-content mb-4">
-                    {portfolioPage.title}
-                  </h1>
-                  <div className="divider my-4 before:bg-base-content/20 after:bg-base-content/20"></div>
-                </div>
+              <div className="page-heading">
+                <h1>Work</h1>
+                <p className="page-lede">
+                  {dataportfolio.length} projects across product design, brand
+                  identity, motion and interactive installations.
+                </p>
               </div>
 
               {/* Portfolio Grid */}
-              <div className="mb-10 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-0.5">
+              <div className="work-grid">
                 {dataportfolio && dataportfolio.length > 0 ? (
                   dataportfolio.map((data, i) => (
                     <PortfolioItem key={data.id || i} data={data} index={i} />

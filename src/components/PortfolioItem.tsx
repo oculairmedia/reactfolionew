@@ -7,6 +7,7 @@ import { useIsClient } from "../hooks/useIsClient";
 import { PayloadOptimizedImage } from "./OptimizedImage/PayloadOptimizedImage";
 import { PayloadOptimizedVideo } from "./OptimizedVideo/PayloadOptimizedVideo";
 import { isVideo } from "../utils/payloadImageHelper";
+import { track } from "../utils/analytics";
 import type {
   PortfolioItem as PortfolioItemType,
   PayloadMedia,
@@ -34,6 +35,8 @@ const PortfolioItem = ({ data, index = 0 }: PortfolioItemProps) => {
 
   const handleClick = () => {
     const link = data.link || `/projects/${data.slug || data.id}`;
+    const project = link.match(/^\/projects\/([^/?#]+)/)?.[1];
+    if (project) track("project_open", { project, from: window.location.pathname, where: "grid", position: index + 1 });
     if (link) {
       navigate({ to: link });
     }
@@ -111,40 +114,18 @@ const PortfolioItem = ({ data, index = 0 }: PortfolioItemProps) => {
         )}
       </div>
 
-      {/* Overlay Gradient */}
-      <div className="po-item-overlay" />
-
-      {/* Content */}
       <div className="po-item-content">
-        {/* Title */}
-        <h3 className="po-item-title">{data.title}</h3>
-
-        {/* Description - shown on hover */}
-        <p className="po-item-description">
-          {truncateText(data.description, 100)}
-        </p>
-
-        {/* View Project Link */}
-        <span className="po-item-link">
-          View Project
-          <svg
-            className="po-item-arrow"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
+        <span className="po-item-index">{String(index + 1).padStart(2, "0")}</span>
+        <div className="po-item-text">
+          <h3 className="po-item-title">{data.title}</h3>
+          {data.description && <p className="po-item-description">{truncateText(data.description, 110)}</p>}
+        </div>
+        <span className="po-item-link" aria-hidden="true">
+          <svg className="po-item-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M7 17L17 7M9 7h8v8" />
           </svg>
         </span>
       </div>
-
-      {/* Border overlay for brutalist look */}
-      <div className="po-item-border" />
     </motion.div>
   );
 };

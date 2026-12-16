@@ -1,3 +1,4 @@
+import baken from '../content/portfolio/baken.json';
 import type {
   PayloadQueryOptions,
   Project,
@@ -77,6 +78,17 @@ export async function getProjectById(projectId: string): Promise<Project | null>
   return docs?.[0] || null;
 }
 
+// The CMS owns portfolio text; card media is curated in the bundled content.
+const localPortfolio = import.meta.glob('../content/portfolio/*.json', { eager: true }) as Record<string, { default?: PortfolioItem } & PortfolioItem>;
+const localById: Record<string, PortfolioItem> = Object.fromEntries(
+  Object.values(localPortfolio).map((m) => { const item = (m.default || m) as PortfolioItem; return [item.id, item]; }),
+);
+function withLocalMedia(item: PortfolioItem): PortfolioItem {
+  const local = localById[item.id];
+  if (!local) return item;
+  return { ...item, img: local.img, isVideo: local.isVideo, poster: local.poster, link: local.link ?? item.link, order: local.order ?? item.order };
+}
+
 export async function getPortfolioItems(options: PayloadQueryOptions = {}): Promise<PortfolioItem[]> {
   const params = new URLSearchParams();
   const depth = options.depth !== undefined ? options.depth : 1;
@@ -91,7 +103,12 @@ export async function getPortfolioItems(options: PayloadQueryOptions = {}): Prom
   const endpoint = `/portfolio${queryString ? `?${queryString}` : ''}`;
 
   const data = await fetchFromPayload(endpoint);
-  return ((data.docs || []) as PortfolioItem[]).map(withCompressedPortfolioMedia);
+  const items = ((data.docs || []) as PortfolioItem[]).map(withCompressedPortfolioMedia).map(withLocalMedia);
+  if (options.page && options.page > 1) return items;
+  // Keep the locally authored feature in place after the CMS refresh.
+  const featured = items.filter(item => item.id !== baken.id && item.link !== baken.link && item.slug !== baken.id);
+  featured.unshift(baken);
+  return options.limit ? featured.slice(0, limit) : featured;
 }
 
 export async function getPortfolioItemById(portfolioId: string): Promise<PortfolioItem | null> {

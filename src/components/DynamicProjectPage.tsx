@@ -1,9 +1,12 @@
+import BakenCase from "./BakenCase";
+import SocialHouseCase from "./SocialHouseCase";
+import BespokeCase, { hasTreatment } from "./BespokeCase";
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, Navigate, Link } from "@tanstack/react-router";
 import { Seo } from "./Seo";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
-import { meta } from "../content_option";
+import { meta, dataportfolio } from "../content_option";
 import { getProjectById } from "../utils/payloadApi";
 import ReturnToPortfolio from "./ReturnToPortfolio";
 import GalleryMedia, { normalizeGalleryItem } from "./GalleryMedia";
@@ -22,6 +25,21 @@ function getLocalProject(slug: string): Project | null {
     if (id === slug) return (module.default || module) as Project;
   }
   return null;
+}
+
+function NextProject({ slug }: { slug: string }) {
+  const list = dataportfolio.filter((item) => item.link?.startsWith("/projects/"));
+  const index = list.findIndex((item) => item.link === `/projects/${slug}`);
+  if (index === -1 || list.length < 2) return null;
+  const next = list[(index + 1) % list.length];
+  const image = next.isVideo ? next.poster : next.img;
+  return (
+    <Link to={next.link as string} className="next-project">
+      {image && <img src={image} alt="" loading="lazy" />}
+      <span className="next-project-label">Next project</span>
+      <span className="next-project-title">{next.title}</span>
+    </Link>
+  );
 }
 
 const DynamicProjectPage = () => {
@@ -50,7 +68,9 @@ const DynamicProjectPage = () => {
         const projectData = await getProjectById(slug as string);
 
         if (projectData) {
-          setProject(projectData);
+          // The CMS owns the text; curated media (hi-res masters, posters, local stills)
+          // lives in the bundled content, so keep it when both exist.
+          setProject(local ? { ...projectData, hero: local.hero, gallery: local.gallery, metadata: local.metadata ?? projectData.metadata } : projectData);
         } else {
           const localProject = getLocalProject(slug as string);
           if (localProject) {
@@ -82,6 +102,9 @@ const DynamicProjectPage = () => {
       }
     });
   }, [project]);
+
+  if (slug === "baken") return <><BakenCase /><NextProject slug="baken" /></>;
+  if (slug === "social-house") return <><SocialHouseCase /><NextProject slug="social-house" /></>;
 
   if (loading) {
     return (
@@ -137,6 +160,10 @@ const DynamicProjectPage = () => {
 
   if (notFound || !project) {
     return <Navigate to="/portfolio" replace />;
+  }
+
+  if (hasTreatment(slug as string)) {
+    return <><BespokeCase slug={slug as string} project={project} /><NextProject slug={slug as string} /></>;
   }
 
   const registerVideoRef = (el: HTMLVideoElement) => {
@@ -640,6 +667,7 @@ const DynamicProjectPage = () => {
         {renderDetails()}
         <ReturnToPortfolio />
       </motion.div>
+      <NextProject slug={slug as string} />
     </>
   );
 };

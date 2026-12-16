@@ -1,7 +1,7 @@
 {
   "id": "binmetrics",
   "title": "Binmetrics",
-  "subtitle": "Transforming waste management with intelligent monitoring and real-time analytics",
+  "subtitle": "Brand, apps and 3D prototypes for sensors that report how full a bin is.",
   "description": "",
   "content": "",
   "hero": {
@@ -13,32 +13,32 @@
   },
   "sections": [
     {
-      "title": "Overview",
-      "content": "Binmetrics is revolutionizing commercial waste management through intelligent IoT sensors that monitor bin fill levels in real-time. I was brought on to create the complete brand identity and design the web and mobile UX/UI that would make this sophisticated technology accessible to facility managers, waste haulers, and sustainability coordinators. The challenge was translating complex sensor data and analytics into intuitive interfaces that drive actionable insights.",
+      "title": "The brief",
+      "content": "Binmetrics puts sensors in commercial bins that report how full they are in real time. I designed the brand and the web and mobile apps for facility managers, waste haulers and sustainability teams.\n\nThe apps needed to show sensor data clearly enough to act on quickly.",
       "layout": "two-column",
       "id": "692e36505c248c0001548510"
     },
     {
-      "title": "The Brand Identity",
-      "content": "The brand development started with understanding Binmetrics' core value proposition: reducing waste collection costs by 30-50% through data-driven route optimization. I designed a logomark that combines a bin silhouette with ascending data visualization bars, symbolizing both the product and the measurable impact it delivers.\n\nThe color palette pairs deep navy (trust, technology) with vibrant green (sustainability, growth) and bright cyan accents (data, clarity). The typography system uses a modern geometric sans-serif that feels both technical and approachable—critical for a product that needs to appeal to both IT decision-makers and operations teams.",
+      "title": "A bin made of data bars",
+      "content": "Binmetrics says its system can cut collection costs by 30 to 50% through better routing. The logomark combines a bin with rising data bars.\n\nThe palette is deep navy, green and cyan. The type is a geometric sans-serif.",
       "layout": "two-column",
       "id": "692e36505c248c0001548511"
     },
     {
-      "title": "The UX/UI Design",
-      "content": "I designed responsive web and mobile applications that transform raw sensor data into clear, actionable dashboards. The interface prioritizes at-a-glance status monitoring: color-coded fill level indicators, predictive alerts for bins approaching capacity, and route optimization suggestions that help drivers collect only full bins.\n\nKey UX decisions included implementing progressive disclosure to prevent information overload, creating customizable alert thresholds for different bin types, and designing offline-capable mobile views for drivers in areas with poor connectivity. The mobile app needed to work seamlessly in bright outdoor conditions, so I optimized contrast ratios and touch targets for gloved hands.",
+      "title": "Designed for drivers",
+      "content": "Dashboards lead with status: colour-coded fill levels, alerts before a bin fills up and suggested routes, so drivers only collect full bins.\n\nDetails stay hidden until needed, and alert thresholds can be set for each bin type. The driver app works offline, uses high contrast for bright daylight and has large touch targets for gloved hands.",
       "layout": "two-column",
       "id": "692e36505c248c0001548512"
     },
     {
-      "title": "The 3D Prototyping",
-      "content": "To help stakeholders visualize the hardware before manufacturing, I created detailed 3D prototypes of the sensor units in Cinema 4D. These models were used in investor presentations, on the website, and in marketing materials. The prototyping process allowed the engineering team to refine mounting mechanisms and weatherproofing designs before committing to tooling costs.\n\nThe 3D renders showcased the sensors in realistic installation scenarios—mounted inside commercial dumpsters, outdoor recycling bins, and indoor waste compactors—helping potential customers immediately understand the deployment model.",
+      "title": "Prototyping the hardware",
+      "content": "I built 3D prototypes of the sensor units in Cinema 4D for investor decks, the website and marketing. The engineering team also used them to refine mounting and weatherproofing before paying for tooling.\n\nThe renders showed sensors installed in dumpsters, recycling bins and compactors.",
       "layout": "two-column",
       "id": "692e36505c248c0001548513"
     },
     {
-      "title": "The Outcome",
-      "content": "The comprehensive brand and UX system positioned Binmetrics as a credible, enterprise-ready solution in a nascent market. The intuitive interface design became a key differentiator in sales demos, with prospects consistently noting how much easier the platform was to understand compared to competitors' overly technical dashboards.",
+      "title": "In sales demos",
+      "content": "Prospects regularly said the platform was easier to understand than competitors’ dashboards.",
       "layout": "two-column",
       "id": "692e36505c248c0001548514"
     }

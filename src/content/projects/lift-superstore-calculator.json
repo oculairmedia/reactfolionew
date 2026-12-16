@@ -1,36 +1,36 @@
 {
   "id": "lift-superstore-calculator",
   "title": "The Lift Superstore - Interactive Height Calculator",
-  "subtitle": "An interactive lead generation tool combining custom Lottie animation with guided form UX",
+  "subtitle": "An animated garage calculator that helps customers check whether a car lift will fit.",
   "description": "",
   "content": "",
   "hero": {
     "type": "image",
-    "image": "https://oculair.b-cdn.net/media/final%20state.jpg",
+    "image": "/hires/lift-animation-poster.webp",
     "alt": "The Lift Superstore Interactive Height Calculator - Garage with four-post car lift and stacked vehicles"
   },
   "sections": [
     {
-      "title": "The Challenge",
-      "content": "The Lift Superstore needed to convert website visitors into qualified leads. Customers often struggle to determine if their garage can accommodate a four-post car lift—a complex calculation involving ceiling height, vehicle dimensions, and lift specifications.\n\nThe existing process required customers to manually reference spec sheets and do their own math, leading to confusion, abandoned sessions, and support calls that could have been sales conversations. They needed an engaging tool that simplifies this process while capturing contact information from genuinely interested buyers.",
+      "title": "Will a lift fit in my garage?",
+      "content": "The Lift Superstore sells four-post car lifts. Customers had to use spec sheets to work out whether a lift would fit under their ceiling. Many gave up, and others called support.\n\nThe store wanted a tool that answered the question and collected contact details from interested buyers.",
       "layout": "two-column",
       "id": "693ddd0ed90e62000108b155"
     },
     {
-      "title": "The Approach",
-      "content": "I designed an interactive calculator that pairs a custom Lottie animation with a guided multi-step form. The key insight was that customers don't just need a number—they need to understand what they're measuring and why.\n\nThe animation—built in After Effects and exported to Lottie for web—visually demonstrates each measurement point: clearance to ceiling obstructions, vehicle heights, runway thickness, and the space needed beneath the lift. The animation pauses at key moments (50% and 80% progress) to highlight the specific input field the user should complete next.\n\nThis creates an intuitive experience where the visual and the form work in sync. Users see exactly where each measurement comes from in the garage diagram before entering their values.",
+      "title": "Show the measurement, then ask for it",
+      "content": "Customers needed to know what to measure, not just get a result. I paired a guided multi-step form with a custom Lottie animation.\n\nThe animation shows each measurement point in a garage: ceiling clearance, vehicle heights, runway thickness and the space beneath the lift. It pauses at 50% and 80% to point to the next field.",
       "layout": "two-column",
       "id": "693ddd0ed90e62000108b156"
     },
     {
-      "title": "Technical Implementation",
-      "content": "The solution integrates seamlessly with the client's WordPress site:\n\n• Lottie Animation: Custom After Effects composition exported to lightweight JSON, with JavaScript controlling playback based on form state\n• Multi-step Form: jQuery-based validation with smooth transitions between steps\n• Real-time Calculation: Minimum ceiling height computed instantly as users enter values\n• Lead Capture: Modal contact form submitting to Gravity Forms REST API with full context (selected lift model, all measurements)\n• Responsive Design: Mobile-first CSS with breakpoints for tablet and desktop\n• Accessibility: ARIA labels, keyboard navigation, and high contrast mode support",
+      "title": "How it’s built",
+      "content": "• **Animation:** an After Effects composition exported to Lottie, with JavaScript driving playback from form state\n• **Form:** jQuery validation with smooth steps between screens\n• **Calculation:** minimum ceiling height computed live as values change\n• **Lead capture:** a contact modal posting to Gravity Forms with the chosen lift model and every measurement\n• **Access:** mobile-first layout, ARIA labels, keyboard navigation and a high-contrast mode",
       "layout": "two-column",
       "id": "693ddd0ed90e62000108b157"
     },
     {
-      "title": "The Result",
-      "content": "The calculator transforms a technical specification lookup into an engaging, educational experience. Users understand exactly what they're measuring and why, reducing support inquiries while generating qualified leads with specific product interest.\n\nEach lead arrives with context: which lift model they're considering, their exact garage dimensions, and whether their space can accommodate the installation. This enables the sales team to have informed conversations from the first contact.",
+      "title": "Leads with context",
+      "content": "Each lead arrives with the chosen lift model, the garage dimensions and whether the lift fits, so the sales team has those details before the first call.",
       "layout": "two-column",
       "id": "693ddd0ed90e62000108b158"
     }
@@ -44,22 +44,22 @@
   "featured_image": "",
   "gallery": [
     {
+      "type": "video",
+      "url": "/hires/lift-animation-2000.mp4",
+      "poster": "/hires/lift-animation-poster.webp",
+      "caption": "",
+      "width": "full"
+    },
+    {
+      "type": "video",
+      "url": "/hires/lift-demo-1648.mp4",
+      "poster": "/hires/lift-demo-poster.webp",
+      "caption": "",
+      "width": "full"
+    },
+    {
       "type": "image",
       "url": "https://oculair.b-cdn.net/media/final%20state.jpg",
-      "caption": "",
-      "width": "full"
-    },
-    {
-      "type": "video",
-      "url": "https://oculair.b-cdn.net/media/project-lift-demo.mp4",
-      "poster": "https://oculair.b-cdn.net/media/project-lift-demo-poster.jpg",
-      "caption": "",
-      "width": "full"
-    },
-    {
-      "type": "video",
-      "url": "https://oculair.b-cdn.net/media/project-lift-animation.mp4",
-      "poster": "https://oculair.b-cdn.net/media/project-lift-animation-poster.jpg",
       "caption": "",
       "width": "full"
     }

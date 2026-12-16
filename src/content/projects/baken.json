@@ -1,0 +1,19 @@
+{
+  "id": "baken",
+  "title": "Baken",
+  "subtitle": "Designing a personal AI companion that remembers across devices and runs on hardware you control.",
+  "description": "Emmanuel Umukoro on designing Baken, an AI assistant that answers entirely to the person using it.",
+  "link": "https://baken.ca",
+  "github": "https://github.com/oculairmedia/baken",
+  "hero": {
+    "type": "image",
+    "image": "/baken/identity.png",
+    "alt": "Baken wordmark and two rounded basalt forms in white and vermilion"
+  },
+  "metadata": {
+    "client": "Self-initiated",
+    "date": "2026–Present",
+    "role": "Product Designer, Creative Director & Developer",
+    "technologies": "Kotlin Multiplatform, Compose, Rust, Iroh, Rive, Astro"
+  }
+}
