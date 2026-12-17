@@ -20,17 +20,17 @@ function Shot({ name, alt, className = '' }: { name: string; alt: string; classN
 export default function SocialHouseCase() {
   return <article className="sh">
     <Seo path="/projects/social-house" title="Social House" type="article" image="https://www.emmanuelu.com/socialhouse/home-desktop.webp"
-      description="Emmanuel Umukoro on the brand and website for Social House, a creative workshop business in Waterloo Region, Ontario." />
+      description="Emmanuel Umukoro on the brand and website for Social House, which runs creative events at cafés and breweries in Waterloo Region and Guelph." />
 
     <header className="shCover">
       <img className="shCoverImg" src="/socialhouse/hero.webp" alt="" />
       <div className="shCoverInner">
         <img className="shLogo" src="/socialhouse/logo-paper.svg" alt="Social House" />
         <h1>Paint. Sip. <em>Connect.</em></h1>
-        <p>Brand identity and website for a creative workshop business in Waterloo Region.</p>
+        <p>Brand identity and website for a creative events business in Waterloo Region and Guelph.</p>
       </div>
       <dl className="shFacts">
-        <div><dt>Client</dt><dd>Social House, Waterloo Region</dd></div>
+        <div><dt>Client</dt><dd>Social House, Waterloo Region and Guelph</dd></div>
         <div><dt>Role</dt><dd>Brand identity, web design and development</dd></div>
         <div><dt>Since</dt><dd>March 2026</dd></div>
       </dl>
@@ -39,20 +39,20 @@ export default function SocialHouseCase() {
     <section className="shIntro">
       <Doodle name="pear" className="shWater shWaterRight" />
       <div className="shIntroText">
-        <h2>Justine runs workshops at <em>local cafés</em> and breweries.</h2>
-        <p>Social House runs paint, floral, candle and pottery workshops at cafés and breweries across Waterloo Region, Ontario. I designed the brand identity and designed and built the website. The site had to match the feel of the workshops and sell tickets without Justine entering each event twice.</p>
+        <h2>Justine runs creative events at <em>local cafés</em> and breweries.</h2>
+        <p>Social House runs hands-on paint, floral, candle and pottery events at partner cafés and breweries across Waterloo Region and Guelph. Before this, events lived on a slow WordPress site and had to be typed into the site and Eventbrite separately. I designed the brand identity and designed and built the website, so each event is entered once and visitors can buy tickets without leaving the page.</p>
       </div>
     </section>
 
-    <section className="shPhotos" aria-label="Workshops on Instagram">
-      {ig.map((id, i) => <img key={id} className={`shPhoto shPhoto${i}`} src={`/socialhouse/ig/${id}.webp`} alt="A Social House workshop" loading="lazy" />)}
+    <section className="shPhotos" aria-label="Social House events on Instagram">
+      {ig.map((id, i) => <img key={id} className={`shPhoto shPhoto${i}`} src={`/socialhouse/ig/${id}.webp`} alt="A Social House event" loading="lazy" />)}
     </section>
 
     <section className="shChapter">
       <div className="shCopy">
         <span className="shNum">01</span>
         <h2>From earthy brown to <em>dusty rose</em>.</h2>
-        <p>The first palette was earthy brown. Nine days into the build, I changed it to dusty rose and terracotta on blush paper, which better matched the workshops. Most of the pink comes from the paper tones.</p>
+        <p>The first palette was earthy brown. Nine days into the build, I changed it to dusty rose and terracotta on blush paper, because the brown read as heavy rather than playful. Most of the pink comes from the paper tones.</p>
         <p>Headlines use Cormorant Garamond, small text uses DM Sans and sign-offs use Caveat handwriting.</p>
       </div>
       <div className="shSwatches" aria-label="Social House palette">
@@ -78,8 +78,8 @@ export default function SocialHouseCase() {
       <div className="shCopy">
         <span className="shNum">03</span>
         <h2>An editorial <em>layout</em>.</h2>
-        <p>The layout borrows from Do Lectures: big serif type, asymmetric sections and fine hairline grids. Event cards anchor the title top-left and cluster the date, price and “Get tickets” bottom-right.</p>
-        <p>On phones there’s no header bar. The logo sits over the hero image, and a round menu button sits in the bottom-right corner, within reach of your thumb.</p>
+        <p>The layout borrows from Do Lectures: big serif type, asymmetric sections and fine hairline grids. Event cards anchor the title top-left and cluster the date, price and “Buy Tickets” bottom-right.</p>
+        <p>On phones there’s no header bar. A top navigation bar was tried and dropped because it was hard to reach with a thumb. The logo sits over the hero image, and a round menu button in the bottom-right corner opens an accessible bottom sheet.</p>
       </div>
       <div className="shDevices">
         <Shot name="home-desktop" alt="The Social House homepage on desktop" className="shDesk" />
@@ -101,16 +101,39 @@ export default function SocialHouseCase() {
       </div>
     </section>
 
+    <section className="shChapter shWarm">
+      <Doodle name="amphora" className="shWater shWaterLeft" />
+      <div className="shCopy">
+        <span className="shNum">05</span>
+        <h2>Somewhere to <em>start</em> the night.</h2>
+        <p>In December, the site gained a Discover page for people planning a night out. It collects around 150 local listings each day from Explore Waterloo, Visit Guelph Wellington, Guelph Arts and the University of Waterloo, each with an original illustration.</p>
+        <p>Social House events sit alongside them, and related suggestions often lead back to one.</p>
+      </div>
+      <div className="shDoodles" aria-hidden="true">
+        {['pear', 'duck', 'heart', 'candles', 'sapling', 'bowl'].map(n => <Doodle key={n} name={n} />)}
+      </div>
+    </section>
+
+    <section className="shChapter">
+      <div className="shCopy">
+        <span className="shNum">06</span>
+        <h2>Taking things <em>out</em>.</h2>
+        <p>By December, novelty effects had piled up: floating art, scrolling tickers, magnetic buttons and alternating colour bands. Together they felt gimmicky.</p>
+        <p>I removed them and cut the site to three typefaces, keeping the details that feel personal: the admission-ticket invitation, one handwritten word in each heading and the printed illustrations.</p>
+      </div>
+      <Shot name="home-mobile" alt="The Social House homepage on a phone" className="shPhone shPhoneSolo" />
+    </section>
+
     <section className="shOutcome">
       <Doodle name="heart" className="shWater shWaterCenter" />
       <p className="shOutcomeLead">Since launch in March 2026</p>
       <dl className="shStats">
-        <div><dt>13</dt><dd>workshops</dd></div>
-        <div><dt>8</dt><dd>venues across southwestern Ontario</dd></div>
-        <div><dt>100+</dt><dd>tickets sold through Eventbrite</dd></div>
+        <div><dt>16</dt><dd>public events, March to December 2026</dd></div>
+        <div><dt>8</dt><dd>partner venues in Waterloo Region and Guelph</dd></div>
+        <div><dt>~150</dt><dd>regional listings on Discover, refreshed daily</dd></div>
       </dl>
       <p className="shOutcomeNote">Listings, ticket tiers and sold-out notices update on the site automatically. Justine edits the rest of the content herself.</p>
-      <p className="shSign">See you at the workshop</p>
+      <p className="shSign">See you at the event</p>
       <div className="shLinks">
         <a href="https://social-house.ca">Visit social-house.ca <FiArrowUpRight /></a>
         <Link to="/portfolio">All projects <FiArrowUpRight /></Link>

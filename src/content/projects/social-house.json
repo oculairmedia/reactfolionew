@@ -1,7 +1,7 @@
 {
   "id": "social-house",
   "title": "Social House",
-  "subtitle": "A warm, handmade brand and a website that sells workshop tickets on its own.",
+  "subtitle": "Brand identity and website for a creative events business that sells its own tickets.",
   "description": "",
   "content": "",
   "hero": {
@@ -11,32 +11,32 @@
   },
   "sections": [
     {
-      "title": "Workshops that feel handmade online",
-      "content": "Social House runs hands-on paint, floral, candle and pottery workshops at cafés and breweries across Waterloo Region, Ontario. I designed the brand identity and designed and built the website.\n\nThe site had two jobs: feel as warm and handmade as the workshops, and turn visitors into ticket buyers without anyone entering an event twice.",
+      "title": "Events that feel handmade online",
+      "content": "Social House runs hands-on paint, floral, candle and pottery events at partner cafés and breweries across Waterloo Region and Guelph. Before this, events lived on a slow WordPress site and had to be typed into the site and Eventbrite separately.\n\nI designed the brand identity and designed and built the website, so each event is entered once and visitors can buy tickets without leaving the page.",
       "layout": "two-column",
       "id": "6ae5f8d431dd360001120af6"
     },
     {
       "title": "From earthy brown to dusty rose",
-      "content": "The brand is cottagecore meets editorial magazine. The palette started out earthy brown and moved to dusty rose and terracotta on blush paper, which felt closer to the workshops themselves.\n\nCormorant Garamond headlines sit with DM Sans for small text and a touch of Caveat handwriting. Hand-drawn pears, candles, ducks and other small things carry the handmade feel across the site and social posts. The voice stays warm and encouraging: “No experience needed — just curiosity and good vibes.”",
+      "content": "The brand is cottagecore meets editorial magazine. The first palette was earthy brown. It read as heavy rather than playful, so it moved to dusty rose and terracotta on blush paper.\n\nHeadlines use Cormorant Garamond, small text uses DM Sans and sign-offs use Caveat handwriting. Hand-drawn pears, candles, ducks and other small things appear across the site and social posts.",
       "layout": "two-column",
       "id": "6ae5f8d431dd360001120af7"
     },
     {
-      "title": "A magazine you can book from",
-      "content": "The layout borrows from Do Lectures’ editorial style: big serif type, asymmetric sections, fine grid lines and illustrations scattered through the page.\n\nOn phones there’s no header bar. The logo sits over the hero image, and a round menu button stays within easy reach of your thumb.",
+      "title": "An editorial layout",
+      "content": "The layout borrows from Do Lectures’ editorial style: big serif type, asymmetric sections, fine grid lines and illustrations scattered through the page.\n\nOn phones there’s no header bar. A top navigation bar was tried and dropped because it was hard to reach with a thumb. The logo sits over the hero image, and a round menu button opens an accessible bottom sheet.",
       "layout": "two-column",
       "id": "6ae5f8d431dd360001120af8"
     },
     {
-      "title": "Enter each event once",
-      "content": "Events come straight from Eventbrite: listings, a month calendar, ticket tiers, spots remaining and checkout embedded on each event page. Nobody retypes an event.\n\nThe content moved from WordPress to Automad, a lighter CMS, in April 2026, so pages and journal posts can be edited without touching code. Instagram blocks requests from hosting servers, so the Instagram section shows a saved copy of recent posts. Built with React, Vite, Tailwind, DaisyUI and GSAP.",
+      "title": "Entering each event once",
+      "content": "Events are managed in Eventbrite. The site pulls the listings, a month calendar, ticket tiers and remaining spots from it, and embeds checkout on each event page. New events also appear in the sitemap automatically.\n\nOther content is edited in Automad, a lightweight CMS that replaced WordPress in April 2026. Meta blocks requests from cloud servers, so the Instagram section shows saved copies of recent posts. Built with React, Vite, Tailwind, DaisyUI and GSAP.",
       "layout": "two-column",
       "id": "6ae5f8d431dd360001120af9"
     },
     {
-      "title": "What it’s done since launch",
-      "content": "Since launch in March 2026, Social House has run 13 workshops across 8 venues in southwestern Ontario, with more than 100 tickets sold through Eventbrite.\n\nEvery listing, ticket tier and sold-out notice reaches the site automatically. Everything else, Social House edits in the CMS themselves.",
+      "title": "Since launch",
+      "content": "From launch in March to December 2026, Social House ran 16 public events at 8 partner venues in Waterloo Region and Guelph. In December the site added a Discover page with around 150 local listings refreshed daily.\n\nListings, ticket tiers and sold-out notices update on the site automatically. Justine edits the rest of the content herself.",
       "layout": "two-column",
       "id": "6ae5f8d431dd360001120afa"
     }
