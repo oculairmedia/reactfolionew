@@ -136,3 +136,5 @@
   .shStats { grid-template-columns: 1fr; }
   .shStats div + div { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+.shPhoneSolo { position: static; width: min(260px, 70%); justify-self: center; }
