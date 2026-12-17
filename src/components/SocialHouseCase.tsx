@@ -96,8 +96,8 @@ export default function SocialHouseCase() {
         <p>Other content is edited in Automad, a lightweight CMS that replaced WordPress in April 2026. Instagram blocks requests from servers, so the site shows saved copies of recent posts.</p>
       </div>
       <div className="shStack">
-        <Shot name="events-desktop" alt="The events page with a month calendar and event cards" />
-        <Shot name="event-detail-desktop" alt="An event page with ticket tiers and embedded checkout" />
+        <Shot name="events-desktop" alt="The events page with a calendar and upcoming event cards" />
+        <Shot name="event-detail-desktop" alt="An event page with date, venue, ticket price and a Buy Tickets button" />
       </div>
     </section>
 
