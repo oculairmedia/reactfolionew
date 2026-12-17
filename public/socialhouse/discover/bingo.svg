@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>Musical bingo: a dancing record with a winning card</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <g id="row" stroke-width="1.2"><circle r="4"/><circle cx="13" r="4"/><circle cx="26" r="4"/><circle cx="39" r="4"/><circle cx="52" r="4"/></g>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<g fill="none" stroke-width="8"><path d="M114 136Q126 158 105 175M153 132Q154 162 198 151M75 91Q43 114 39 84M181 118Q207 148 241 105"/></g>
+<g fill="#ff80ad"><path d="M97 162Q110 163 118 175L116 190H63Q56 165 94 170Z"/><path d="M185 147L197 145Q213 108 231 127L209 168L190 163Z"/></g>
+<path d="M64 183H116V191H63ZM203 165L224 124L231 128L210 169Z"/>
+<path fill="none" d="M86 168L91 174M95 168L100 174M202 133L209 137M198 141L205 145"/>
+<circle cx="132" cy="89" r="68" fill="#221b28" stroke="#ff85b0" stroke-width="5"/>
+<g stroke="#fbeccc" fill="none" stroke-width="1.25"><circle cx="132" cy="89" r="61"/><circle cx="132" cy="89" r="54"/><circle cx="132" cy="89" r="48"/></g>
+<path d="M71 72Q79 40 114 29L125 61L97 81ZM170 106L193 114Q182 139 158 147L150 118Z" fill="#51c4bb" opacity=".7" stroke="none"/>
+<g transform="rotate(-10 132 89)"><circle cx="132" cy="89" r="42" fill="#ffcb44"/><ellipse cx="118" cy="78" rx="4" ry="9" fill="#221b28"/><path d="M140 81Q147 70 155 79M109 70Q112 64 119 64" fill="none"/><circle cx="132" cy="89" r="3"/><path d="M111 95Q127 105 154 92Q143 133 111 95Z" fill="#221b28"/><path d="M125 107Q138 102 146 105Q137 118 125 107" stroke="none" fill="#fa709b"/><path d="M101 88l4-4m1 8 5-5m44 1 4-4m0 7 5-5" stroke="#ca405f" stroke-width="2"/></g>
+<g transform="rotate(-16 37 60)"><rect x="26" y="29" width="21" height="58" rx="5" fill="#48bbb4"/><path d="M30 29V17Q36 12 43 17V29Z" fill="#ff80ad"/><path d="M22 69Q12 58 25 55Q41 51 41 60L29 64Q46 61 42 71L31 75Q43 72 42 80Q39 88 23 83Q15 80 22 69Z"/></g>
+<g transform="translate(223 20) rotate(12)"><rect x="4" y="5" width="82" height="102" rx="4" fill="#36b5ae"/><rect width="82" height="102" rx="4"/><path fill="#ff80ad" d="M0 0H82V28H0Z"/><text x="41" y="21" font-family="sans-serif" text-anchor="middle" font-size="18" font-weight="900" letter-spacing="1" stroke="none" fill="#221b28">BINGO</text><use href="#row" x="15" y="39"/><use href="#row" x="15" y="52"/><use href="#row" x="15" y="65"/><use href="#row" x="15" y="78"/><use href="#row" x="15" y="91"/><path d="M15 39L67 91" stroke="#df325d" stroke-width="10" stroke-dasharray=".4 18"/></g>
+<path d="M219 119Q209 108 217 98Q223 93 228 106L229 96Q232 89 238 96V107Q244 94 249 102L246 111Q260 103 255 116Q247 133 227 127Z"/>
+<g stroke="none"><path fill="#da436b" d="M69 35V13L96 7V24Q96 34 85 33Q72 28 91 22V15L74 19V34Q70 46 59 40Q54 32 69 30Z"/><use href="#star" x="187" y="21" fill="#36b5ae"/><use href="#star" x="268" y="152" fill="#ffcb44"/><use href="#star" x="48" y="135" fill="#ff80ad"/></g>
+</svg>

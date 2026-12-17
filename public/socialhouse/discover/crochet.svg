@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>A ball of yarn pulls a loop through its crochet hook</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<path d="M125 149Q118 178 87 164M164 145Q172 158 170 179M98 98Q42 102 56 139M198 108Q221 147 246 101" stroke-width="8" fill="none"/>
+<path fill="#ffcb44" d="M95 159L92 176L55 170Q47 146 83 155ZM157 192V171H177Q211 163 208 192Z"/><path d="M55 165L92 171M157 186H208M186 171L188 177M179 172L181 178"/>
+<circle cx="144" cy="89" r="69" fill="#ff80ad"/>
+<path d="M79 67Q159 78 181 31M83 55Q151 66 172 27M91 45Q142 54 159 23M104 33Q129 40 143 21M141 158Q211 107 181 31M157 155Q213 103 193 43M183 145Q213 105 205 59M76 93Q106 140 166 132M81 116Q106 148 154 142M97 139Q120 152 145 151" fill="none" stroke-width="2.3"/>
+<path d="M90 130Q120 157 143 156L171 130Q109 143 76 95Z" fill="url(#dots)" stroke="none"/>
+<path d="M103 88Q111 75 119 88M144 86Q153 72 161 85M117 98Q134 106 149 96Q135 126 117 98Z" fill="#221b28"/><path d="M93 97l4-5m1 7 5-6m57 1 4-6m2 7 4-6" stroke="#fff6da"/>
+<g transform="rotate(21 249 85)"><path d="M244 141V38Q233 21 248 15Q264 11 262 28L254 30Q249 23 253 39L255 141Q250 149 244 141Z" fill="#48bbb4"/></g>
+<path d="M86 112C51 143 35 65 56 51S87 19 113 18Q200 -4 256 54C275 72 278 43 265 46Q248 47 256 65" stroke-width="5" fill="none" stroke="#ff80ad"/>
+<path d="M48 147Q33 140 43 124Q47 119 51 127Q49 110 57 111L63 128Q75 119 75 130Q66 151 48 147ZM225 105Q218 92 229 83L235 79Q238 64 248 71L261 81Q269 88 258 90L245 84L258 93Q262 104 242 95Q259 103 246 109Z"/>
+<use href="#star" x="26" y="79" fill="#48bbb4"/><use href="#star" x="218" y="41" fill="#ffcb44"/><use href="#star" x="278" y="138" fill="#ff80ad"/>
+</svg>

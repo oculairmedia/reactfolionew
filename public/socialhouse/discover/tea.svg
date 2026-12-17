@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>A teacup balancing a biscuit on an outstretched hand</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<path fill="none" stroke-width="8" d="M134 143Q118 158 143 178M170 146Q187 173 211 154M108 111Q61 155 49 95M204 101Q258 142 265 77"/>
+<path fill="#ffcb44" d="M126 171Q104 164 87 186L143 192L148 177ZM201 148Q204 116 232 119L221 164L199 164Z"/>
+<path d="M89 183L145 187V195L84 190ZM226 118L217 164L224 166L234 119Z"/>
+<path d="M104 89C21 31 61 150 121 127" fill="none" stroke-width="18"/><path d="M104 89C21 31 61 150 121 127" fill="none" stroke="#ff80ad" stroke-width="10"/>
+<path d="M85 66Q88 141 132 150L177 151Q224 137 225 66Z" fill="#ff80ad"/>
+<path d="M92 98Q119 151 181 144L170 151H132Q100 140 92 98Z" fill="url(#dots)" stroke="none"/>
+<ellipse cx="155" cy="66" rx="70" ry="16"/><ellipse cx="155" cy="70" rx="58" ry="10" fill="#221b28"/>
+<path d="M142 59C91 30 154 -2 166 29C186 3 220 28 172 54" stroke="#48bbb4" stroke-width="6" fill="none"/>
+<path d="M125 101Q135 114 146 100M171 100Q181 113 192 98M152 114Q160 107 164 114Q164 121 155 123" fill="none"/><path d="M120 115l4-4m2 7 4-5m56 3 4-5m2 7 4-6" stroke="#da436b"/>
+<path d="M202 69L223 80L234 106L223 121L244 129L248 110L234 106Z" fill="#48bbb4"/>
+<path d="M34 99Q12 77 25 70L36 81L34 61Q43 53 46 70L49 79Q68 63 62 86L56 99ZM249 80Q237 79 235 67L251 65L285 60Q304 61 280 74Q275 90 249 80Z"/>
+<path fill="#ffcb44" d="M246 57Q225 24 258 15Q287 10 289 33Q273 30 277 45Q263 44 269 58Z"/><path stroke-width="6" d="M248 34h1M261 24h1M260 47h1M266 35h1M296 45h1"/>
+<use href="#star" x="74" y="34" fill="#ff80ad"/><use href="#star" x="49" y="158" fill="#ffcb44"/><use href="#star" x="276" y="135" fill="#48bbb4"/>
+</svg>

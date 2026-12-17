@@ -96,8 +96,8 @@ export default function SocialHouseCase() {
         <p>Other content is edited in Automad, a lightweight CMS that replaced WordPress in April 2026. Instagram blocks requests from servers, so the site shows saved copies of recent posts.</p>
       </div>
       <div className="shStack">
-        <Shot name="events-desktop" alt="The events page with a month calendar and event cards" />
-        <Shot name="event-detail-desktop" alt="An event page with ticket tiers and embedded checkout" />
+        <Shot name="events-desktop" alt="The events page with a calendar and upcoming event cards" />
+        <Shot name="event-detail-desktop" alt="An event page with date, venue, ticket price and a Buy Tickets button" />
       </div>
     </section>
 
@@ -106,11 +106,18 @@ export default function SocialHouseCase() {
       <div className="shCopy">
         <span className="shNum">05</span>
         <h2>Somewhere to <em>start</em> the night.</h2>
-        <p>In December, the site gained a Discover page for people planning a night out. It collects around 150 local listings each day from Explore Waterloo, Visit Guelph Wellington, Guelph Arts and the University of Waterloo, each with an original illustration.</p>
+        <p>In December, the site gained a Discover page for people planning a night out. It collects around 150 local listings each day from Explore Waterloo, Visit Guelph Wellington, Guelph Arts and the University of Waterloo, each with one of 24 original illustrations.</p>
         <p>Social House events sit alongside them, and related suggestions often lead back to one.</p>
       </div>
-      <div className="shDoodles" aria-hidden="true">
-        {['pear', 'duck', 'heart', 'candles', 'sapling', 'bowl'].map(n => <Doodle key={n} name={n} />)}
+      <div className="shDiscover">
+        <div className="shDevices">
+          <Shot name="discover-desktop" alt="The Discover page listing local events with illustrations" className="shDesk" />
+          <Shot name="discover-mobile" alt="The Discover page on a phone in the After Dark theme" className="shPhone" />
+        </div>
+        <ul className="shCast" aria-label="Some of the 24 Discover illustrations">
+          {[['bingo','Musical bingo'],['pottery','Pottery'],['skating','Skating'],['concert','Concert'],['tea','Tea'],['trivia','Trivia'],['crochet','Crochet'],['dance','Dance'],['theatre','Theatre'],['cake','Baking']].map(([n, label]) =>
+            <li key={n}><img src={`/socialhouse/discover/${n}.svg`} alt={label} loading="lazy" /></li>)}
+        </ul>
       </div>
     </section>
 
@@ -121,7 +128,7 @@ export default function SocialHouseCase() {
         <p>By December, novelty effects had piled up: floating art, scrolling tickers, magnetic buttons and alternating colour bands. Together they felt gimmicky.</p>
         <p>I removed them and cut the site to three typefaces, keeping the details that feel personal: the admission-ticket invitation, one handwritten word in each heading and the printed illustrations.</p>
       </div>
-      <Shot name="home-mobile" alt="The Social House homepage on a phone" className="shPhone shPhoneSolo" />
+      <Shot name="invitation" alt="The admission-ticket invitation card: Make a night of it." className="shTicket" />
     </section>
 
     <section className="shOutcome">

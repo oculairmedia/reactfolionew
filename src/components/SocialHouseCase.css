@@ -138,3 +138,13 @@
 }
 
 .shPhoneSolo { position: static; width: min(260px, 70%); justify-self: center; }
+
+/* Discover chapter: real page captures plus the original listing illustrations */
+.shDiscover { display: grid; gap: clamp(20px, 3vw, 36px); min-width: 0; }
+.shCast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.shCast li { background: var(--paper); border: 1px solid var(--line); aspect-ratio: 32 / 21; display: grid; place-items: center; }
+.shCast img { width: 88%; height: auto; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.shCast li:hover img { transform: translateY(-3px) rotate(-2deg); }
+.shTicket { width: 100%; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(42,34,40,.35); }
+@media (max-width: 900px) { .shCast { grid-template-columns: repeat(3, minmax(0, 1fr)); } .shCast li:nth-child(n+10) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .shCast img { transition: none; } .shCast li:hover img { transform: none; } }
