@@ -63,3 +63,4 @@ coverage_html/
 .serena/
 .benchmarks/
 .vercel
+src/pages/blog/posts.generated.json

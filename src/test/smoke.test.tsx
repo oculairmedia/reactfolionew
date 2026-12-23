@@ -115,9 +115,9 @@ describe('Route smoke tests', () => {
     expect(screen.getByPlaceholderText(/message/i)).toBeTruthy();
   });
 
-  it('BlogPost page renders without crashing (ghost unconfigured)', async () => {
+  it('BlogPost shows not found for an unknown slug', async () => {
     const { BlogPost } = await import('../pages/blog/BlogPost');
     wrap(<BlogPost />);
-    expect(screen.getByText(/under construction/i)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Post not found' })).toBeTruthy();
   });
 });

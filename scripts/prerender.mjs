@@ -1,3 +1,4 @@
+import { insertPage } from './insert-page.mjs'
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,13 +7,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUILD_DIR = path.join(__dirname, "..", "build");
 const SERVER_DIR = path.join(__dirname, "..", "build-server");
 // Keep this list aligned with the static routes in `src/app/routes.tsx`.
-// Dynamic routes still fetch their full content at runtime and therefore
-// continue to use Vercel's SPA fallback.
 const STATIC_ROUTES = [
   "/",
   "/portfolio",
   "/about",
   "/blog",
+  ...JSON.parse(fs.readFileSync(new URL('../src/pages/blog/posts.generated.json', import.meta.url), 'utf8'))
+    .map(post => `/blog/${post.slug}`),
   "/links",
   "/privacy",
   "/terms",
@@ -63,18 +64,8 @@ async function prerender() {
     try {
       const { html, head } = await render(url);
 
-      let page = template
-        .replace("<!--app-html-->", html)
-        // Record which route this markup belongs to. vercel.json rewrites
-        // every unmatched URL (e.g. /projects/:slug) to /index.html, so the
-        // browser can receive the home page's markup for a different route.
-        // entry-client.tsx only hydrates when this matches the current path.
+      const page = insertPage(template, html, head)
         .replace("<html lang", `<html data-prerendered="${url}" lang`);
-      if (head) {
-        page = page.replace("<!--head-tags-->", head);
-      } else {
-        page = page.replace("<!--head-tags-->", "");
-      }
 
       if (url === NOT_FOUND_ROUTE) {
         fs.writeFileSync(path.join(BUILD_DIR, "404.html"), page);
@@ -91,7 +82,7 @@ async function prerender() {
         `  ${url} — ${(htmlSize / 1024).toFixed(1)}KB of prerendered HTML`,
       );
     } catch (err) {
-      console.error(`  ${url} — FAILED (falling back to empty shell):`, err.message);
+      throw new Error(`Failed to render ${url}`, { cause: err });
     }
   }
 

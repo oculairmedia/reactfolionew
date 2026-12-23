@@ -86,6 +86,9 @@ export const Links: React.FC = () => {
                 <h1 className="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight text-base-content mb-4">
                   Links
                 </h1>
+                <p className="mb-4 text-sm text-base-content/80">
+                  Browse my portfolio for design work and case studies, or visit GitHub for the code behind my tools. I write about building AI agents on the blog. For project inquiries, email me directly.
+                </p>
                 <div className="divider my-4 before:bg-base-content/20 after:bg-base-content/20"></div>
               </div>
             </div>

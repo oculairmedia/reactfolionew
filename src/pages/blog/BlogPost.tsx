@@ -1,88 +1,16 @@
-import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { Helmet } from "react-helmet-async";
+import React, { useEffect, useState, useCallback } from "react";
+import { Seo } from "../../components/Seo";
 import { useParams, Link, useNavigate } from "@tanstack/react-router";
-import { meta } from "../../content_option";
-import { getPostBySlug, isGhostConfigured } from "../../services/ghostApi";
-import type { GhostPost } from "@tryghost/content-api";
+import { posts } from "./posts";
 import BlogContent from "../../components/BlogContent";
 import "./BlogPost.css";
-
-interface TableOfContentsItem {
-  id: string;
-  text: string;
-  level: number;
-}
 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams({ strict: false });
   const navigate = useNavigate();
-  const [post, setPost] = useState<GhostPost | null>(null);
-  const [loading, setLoading] = useState<boolean>(
-    !isGhostConfigured ? false : true,
-  );
-  const [error, setError] = useState<string | null>(null);
-  const [activeHeading, setActiveHeading] = useState<string>("");
-
-  useEffect(() => {
-    if (!isGhostConfigured) return;
-
-    const fetchPost = async () => {
-      try {
-        setLoading(true);
-        const data = await getPostBySlug(slug as string);
-        setPost(data as GhostPost);
-        setError(null);
-      } catch {
-        setError("Failed to load blog post. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPost();
-  }, [slug]);
-
-  // Extract headings from HTML content for table of contents
-  const tableOfContents = useMemo<TableOfContentsItem[]>(() => {
-    if (!post?.html) return [];
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(post.html, "text/html");
-    const headings = doc.querySelectorAll("h1, h2, h3, h4");
-    const items: TableOfContentsItem[] = [];
-
-    headings.forEach((heading, index) => {
-      const text = heading.textContent || "";
-      const level = parseInt(heading.tagName[1], 10);
-      const id = `heading-${index}-${text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "")}`;
-      items.push({ id, text, level });
-    });
-
-    return items;
-  }, [post?.html]);
-
-  // Add IDs to headings in the rendered content
-  const processedHtml = useMemo(() => {
-    if (!post?.html) return "";
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(post.html, "text/html");
-    const headings = doc.querySelectorAll("h1, h2, h3, h4");
-
-    headings.forEach((heading, index) => {
-      const text = heading.textContent || "";
-      const id = `heading-${index}-${text
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "")}`;
-      heading.setAttribute("id", id);
-    });
-
-    return doc.body.innerHTML;
-  }, [post?.html]);
+  const post = posts.find(item => item.slug === slug);
+  const tableOfContents = post?.headings ?? [];
+  const [activeHeading, setActiveHeading] = useState("");
 
   // Track active heading on scroll
   useEffect(() => {
@@ -134,7 +62,7 @@ export const BlogPost: React.FC = () => {
       month: "long",
       day: "numeric",
     };
-    return new Date(dateString).toLocaleDateString(undefined, options);
+    return new Date(dateString).toLocaleDateString("en-US", { ...options, timeZone: "America/Toronto" });
   };
 
   const renderBreadcrumbs = () => (
@@ -310,119 +238,17 @@ export const BlogPost: React.FC = () => {
     );
   };
 
-  // Loading State
-  if (loading) {
-    return (
-      <>
-        <div className="min-h-screen bg-base-100">
-          <div className="container mx-auto max-w-7xl px-4 py-8">
-            <Helmet>
-              <meta charSet="utf-8" />
-              <title>Loading... | {meta.title}</title>
-            </Helmet>
-
-            {/* Breadcrumb Skeleton */}
-            <div className="breadcrumbs text-sm mb-6 pt-20">
-              <ul>
-                <li>
-                  <div className="skeleton h-4 w-16"></div>
-                </li>
-                <li>
-                  <div className="skeleton h-4 w-12"></div>
-                </li>
-                <li>
-                  <div className="skeleton h-4 w-32"></div>
-                </li>
-              </ul>
-            </div>
-
-            <div className="flex gap-8">
-              <div className="flex-1 max-w-4xl">
-                <div className="skeleton h-12 w-3/4 mb-4"></div>
-                <div className="skeleton h-4 w-48 mb-8"></div>
-                <div className="skeleton h-64 w-full mb-8"></div>
-                <div className="space-y-4">
-                  <div className="skeleton h-4 w-full"></div>
-                  <div className="skeleton h-4 w-full"></div>
-                  <div className="skeleton h-4 w-3/4"></div>
-                </div>
-              </div>
-              <aside className="hidden xl:block w-64 shrink-0">
-                <div className="skeleton h-48 w-full"></div>
-              </aside>
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
-
-  // Error or Not Found State
-  if (!isGhostConfigured || error || !post) {
-    return (
-      <>
-        <div className="min-h-screen bg-base-100">
-          <div className="container mx-auto max-w-7xl px-4 py-8">
-            <Helmet>
-              <meta charSet="utf-8" />
-              <title>
-                {!isGhostConfigured ? "Under Construction" : "Error"} |{" "}
-                {meta.title}
-              </title>
-            </Helmet>
-
-            {renderBreadcrumbs()}
-
-            <div className="animate-[fadeIn_0.3s_ease_forwards]">
-              {!isGhostConfigured ? (
-                <div className="text-center py-16">
-                  <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-base-content mb-4">
-                    Under Construction
-                  </h2>
-                  <p className="font-mono text-sm text-base-content/60 mb-8">
-                    The blog is being set up. Check back soon.
-                  </p>
-                </div>
-              ) : (
-                <div role="alert" className="alert alert-error mb-8">
-                  <span>{error || "Post not found"}</span>
-                </div>
-              )}
-
-              <button
-                className="btn btn-primary font-mono text-[0.7rem] uppercase tracking-[0.15em]"
-                onClick={() => navigate({ to: "/blog" })}
-              >
-                Back to Blog
-              </button>
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
+  if (!post) return <><Seo title="Post not found" path="/blog" noindex /><h1>Post not found</h1><button onClick={() => navigate({ to: "/blog" })}>Back to Blog</button></>;
 
   // Post Content
   return (
     <>
       <div className="min-h-screen bg-base-100">
         <div className="container mx-auto max-w-7xl px-4 py-8">
-          <Helmet>
-            <meta charSet="utf-8" />
-            <title>
-              {post.title} | {meta.title}
-            </title>
-            <meta
-              name="description"
-              content={post.custom_excerpt || post.excerpt || post.title}
-            />
-            {post.og_image && (
-              <meta property="og:image" content={post.og_image} />
-            )}
-            {post.twitter_image && (
-              <meta name="twitter:image" content={post.twitter_image} />
-            )}
-          </Helmet>
+          <Seo title={post.title} path={`/blog/${post.slug}`} type="article"
+            description={post.custom_excerpt || post.excerpt || post.title}
+            image={post.og_image || post.feature_image || undefined} />
+
 
           {renderBreadcrumbs()}
 
@@ -481,7 +307,7 @@ export const BlogPost: React.FC = () => {
               {renderMobileTableOfContents()}
 
               {/* Content */}
-              <BlogContent html={processedHtml} />
+              <BlogContent html={post.html || ""} />
 
               {/* Author Info */}
               {post.primary_author && (

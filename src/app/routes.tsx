@@ -78,7 +78,7 @@ const rootRoute = createRootRoute({
     <div className="s_c bg-base-100 text-base-content min-h-screen">
       <div id="page-top" className="app-wrapper">
         <Headermain />
-        <Outlet />
+        <main><Outlet /></main>
       </div>
       <ContactFooter />
       <Socialicons />
