@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>An idea bulb racing to hit the buzzer</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<path d="M125 145Q108 177 81 158M144 149Q166 161 159 180M84 98Q52 81 52 115M188 89Q220 72 243 111" stroke-width="8" fill="none"/>
+<path fill="#ff80ad" d="M94 153L81 172L38 147Q52 123 76 149ZM145 188L149 171Q164 165 175 172Q202 163 207 189Z"/>
+<path d="M38 143L83 168L79 176L33 149ZM146 186H207L209 193H145ZM67 141L62 148M74 145L69 152M176 170L180 177M185 170L189 177"/>
+<g transform="rotate(-13 134 91)"><path d="M109 133C109 111 73 111 73 68C73-4 192-6 193 68C193 111 158 113 158 133Z" fill="#ffcb44"/>
+<path d="M88 53Q96 31 120 26" stroke="#fff6da" stroke-width="6" fill="none"/>
+<path d="M113 128Q176 108 187 88L158 132Z" fill="url(#dots)" stroke="none"/>
+<path d="M113 137Q131 178 153 137Z" fill="#221b28"/>
+<rect x="105" y="125" width="57" height="13" rx="6" fill="#48bbb4"/><rect x="110" y="137" width="48" height="11" rx="5" fill="#48bbb4"/>
+<g fill="#fff6da"><ellipse cx="128" cy="68" rx="15" ry="19"/><ellipse cx="158" cy="67" rx="15" ry="19"/></g><g fill="#221b28"><ellipse cx="136" cy="71" rx="5" ry="9"/><ellipse cx="166" cy="70" rx="5" ry="9"/></g>
+<path d="M112 45Q119 37 127 40M153 38Q162 34 169 42" fill="none"/><path d="M123 94Q140 103 159 89Q147 129 123 94Z" fill="#ff80ad"/><path d="M107 86l4-5m2 8 4-5" stroke="#ff80ad"/>
+</g>
+<path d="M40 106Q17 115 35 130Q48 140 61 122Q67 104 58 109L53 113L55 103Z"/>
+<path d="M216 156Q218 128 250 128Q282 127 285 156Z" fill="#ff80ad"/>
+<path d="M204 176L209 152H292L298 176Z" fill="#48bbb4"/><path d="M206 168H295L298 176H204Z" fill="url(#dots)"/>
+<path d="M229 103Q246 91 262 102Q277 116 265 119L254 113L253 128Q246 135 243 125L242 115L233 117Z"/>
+<path d="M280 119L294 110M274 129L297 127M222 126L211 120" stroke="#ffcb44" stroke-width="4"/>
+<path d="M218 31C218 6 263 9 257 35Q255 42 242 49L241 58H230V44Q259 24 236 25Q229 25 229 34Z" fill="#ff80ad"/><circle cx="235" cy="69" r="6" fill="#ff80ad"/>
+<use href="#star" x="49" y="41" fill="#48bbb4"/><use href="#star" x="111" y="188" fill="#ffcb44"/>
+</svg>

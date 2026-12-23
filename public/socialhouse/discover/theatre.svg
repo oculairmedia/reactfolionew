@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>The velvet curtain takes a bow with a rose</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<path d="M135 139Q114 156 143 176M175 141Q182 171 211 170M93 97Q35 99 50 143M221 97Q250 118 266 97" fill="none" stroke-width="8"/>
+<path d="M141 166Q103 147 89 184L147 190L152 176ZM201 163Q236 145 246 176L200 189Z" fill="#48bbb4"/>
+<path d="M90 178L148 184V191L88 185ZM202 181L246 169L249 176L201 190Z"/>
+<path d="M82 38H233V151H82Z" fill="#221b28"/>
+<path fill="#ff80ad" d="M75 34H146Q143 89 100 98Q126 124 116 159Q89 150 66 160Q68 121 82 100Q65 76 75 34ZM235 34H165Q168 89 209 98Q188 124 195 159Q217 150 244 160Q242 121 227 100Q244 76 235 34Z"/>
+<path d="M89 42Q89 75 94 88M115 45Q110 74 99 89M97 105Q89 130 87 147M221 42Q221 75 216 88M195 45Q200 74 211 89M213 105Q221 130 223 147" fill="none"/>
+<path fill="#ffcb44" d="M79 94H106L103 106H81ZM205 94H230L229 106H209ZM61 25H249V36H61Z"/>
+<circle cx="60" cy="30" r="10" fill="#ffcb44"/><circle cx="250" cy="30" r="10" fill="#ffcb44"/>
+<path d="M73 36H237Q214 73 186 52Q157 83 124 52Q101 76 73 36Z" fill="#ff80ad"/>
+<path d="M119 77Q151 95 191 77L187 114Q158 164 122 114Z" fill="#ffcb44"/>
+<path d="M132 98Q138 104 145 97M165 97Q172 104 179 97M143 113Q153 127 167 112" fill="none" stroke-width="4"/>
+<path d="M39 133Q17 144 33 154Q32 167 47 157Q65 170 69 142L61 133ZM251 91Q241 81 255 78Q277 76 281 92Q288 109 255 108Z"/>
+<path d="M33 152L116 116" stroke="#48bbb4" stroke-width="5"/>
+<path d="M67 137Q72 111 97 121Q91 139 67 137Z" fill="#48bbb4"/><path d="M102 121Q82 106 94 102Q96 85 107 98Q122 85 124 103Q141 125 102 121Z" fill="#ff80ad"/><path d="M104 109Q112 99 119 108L111 114" fill="none"/>
+<use href="#star" x="35" y="71" fill="#48bbb4"/><use href="#star" x="275" y="140" fill="#ffcb44"/>
+</svg>

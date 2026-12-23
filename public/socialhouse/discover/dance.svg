@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" height="210" fill="#fff6da" stroke="#221b28" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<title>Mirror ball pointing to the beat</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" stroke="none" fill="#221b28"/></pattern>
+ <path id="star" stroke="none" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
+</defs>
+<ellipse cx="148" cy="194" rx="79" ry="6" stroke="none" fill="url(#dots)" opacity=".45"/>
+<path d="M134 138Q147 157 120 174M164 134Q170 180 213 150M98 112Q41 111 61 54M205 95Q225 147 250 117" stroke-width="8" fill="none"/>
+<path fill="#ff80ad" d="M130 176L116 160Q104 175 88 169Q67 165 61 187H120ZM200 152L217 167L252 138Q233 111 214 146Z"/>
+<path d="M61 183H123L120 191H60ZM214 163L248 134L254 140L219 170Z"/><path d="M95 167l-2 7m11-6-2 7m119-39 6 6m-1-11 6 6"/>
+<g transform="rotate(-12 150 84)"><circle cx="150" cy="84" r="68" fill="#48bbb4"/>
+<path d="M91 52Q148 28 209 52Q178 4 120 23ZM91 118Q150 139 209 118Q150 184 91 118" fill="#ff80ad"/>
+<path d="M82 85H218M88 109Q149 125 213 109M88 60Q150 44 212 60M104 34Q150 22 196 34M104 134Q150 146 196 134M150 16V152M143 17C116 38 116 130 143 151M157 17C184 38 184 130 157 151M126 20C82 56 82 112 126 148M174 20C218 56 218 112 174 148" fill="none" stroke-width="1.8"/>
+<path d="M104 34Q150 22 196 34Q177 15 144 16Q122 17 104 34" stroke="none" fill="url(#dots)"/>
+<ellipse cx="150" cy="85" rx="49" ry="39" fill="#ffcb44"/>
+<path d="M114 70H187L183 85Q165 97 155 81L152 76L148 81Q134 98 118 85Z" fill="#221b28"/>
+<path stroke="#fff6da" d="M126 82l9-9m-2 9 8-8m23 7 8-8m-1 8 7-7"/>
+<path d="M136 96Q150 108 172 93Q155 120 136 96"/>
+</g>
+<path d="M45 56Q33 44 44 37L51 34L55 15Q59 6 65 14L63 39Q79 21 81 33L68 56Z"/><path d="M40 46L45 48M43 39L50 45M52 34L57 41M43 52L69 56L67 64L41 60Z"/>
+<path d="M236 118Q230 103 232 94Q236 84 243 103Q248 85 254 93L254 104Q264 88 267 101L263 112Q282 111 274 120L253 130Z"/>
+<path fill="#ffcb44" d="M248 70V29L285 16V50C284 66 260 67 264 55Q267 48 278 48V29L255 38V67C254 85 229 85 233 73Q236 67 248 70Z"/>
+<use href="#star" x="35" y="143" fill="#ff80ad"/><use href="#star" x="221" y="26" fill="#ffcb44"/>
+</svg>
