@@ -13,7 +13,8 @@ const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, 'gi')) ?
 export function words(html) {
   const clean = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|template|svg|head)\b[\s\S]*?<\/\1>/gi, ' ')
   const main = /<main\b[\s\S]*<\/main>/i.exec(clean)?.[0] ?? clean
-  return main.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
+  const content = main.match(/<article\b[^>]*>[\s\S]*?<\/article>/gi)?.join(' ') ?? main
+  return content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
 }
 
 export function inspect(url, html, { minWords = 60 } = {}) {

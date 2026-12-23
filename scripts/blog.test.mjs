@@ -5,6 +5,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { insertPage } from './insert-page.mjs'
+import { words } from './seo-check.mjs'
+
+test('surrounding navigation cannot inflate short articles', () => {
+  const nav = `<nav>${'link '.repeat(80)}</nav>`
+  assert.equal(words(`<main>${nav}<article>Two words</article>${nav}</main>`), 2)
+  assert.equal(words(`${nav}<main>Regular page</main>`), 2)
+})
 
 test('Ghost snapshot preserves safe text and metadata but strips active content', t => {
   const cwd = mkdtempSync(join(tmpdir(), 'blog-'))
