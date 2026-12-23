@@ -1,3 +1,4 @@
+import { insertPage } from './insert-page.mjs'
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,18 +64,8 @@ async function prerender() {
     try {
       const { html, head } = await render(url);
 
-      let page = template
-        .replace("<!--app-html-->", html)
-        // Record which route this markup belongs to. vercel.json rewrites
-        // every unmatched URL (e.g. /projects/:slug) to /index.html, so the
-        // browser can receive the home page's markup for a different route.
-        // entry-client.tsx only hydrates when this matches the current path.
+      const page = insertPage(template, html, head)
         .replace("<html lang", `<html data-prerendered="${url}" lang`);
-      if (head) {
-        page = page.replace("<!--head-tags-->", head);
-      } else {
-        page = page.replace("<!--head-tags-->", "");
-      }
 
       if (url === NOT_FOUND_ROUTE) {
         fs.writeFileSync(path.join(BUILD_DIR, "404.html"), page);

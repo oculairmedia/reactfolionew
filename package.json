@@ -17,13 +17,13 @@
     "typewriter-effect": "^2.18.2"
   },
   "scripts": {
-    "start": "node scripts/blog.mjs && vite",
+    "start": "node scripts/blog.mjs development && vite",
     "build:client": "node scripts/blog.mjs && vite build --outDir build",
     "build:server": "vite build --outDir build-server --ssr src/entry-server.tsx",
     "prerender": "node scripts/prerender.mjs",
     "build": "npm run build:client && npm run build:server && npm run prerender && node scripts/purgecss.js",
-    "build:fast": "vite build",
-    "build:analyze": "vite build && open bundle-analysis.html",
+    "build:fast": "node scripts/blog.mjs && vite build",
+    "build:analyze": "npm run build:fast && open bundle-analysis.html",
     "typecheck": "tsc --noEmit",
     "check:prerender": "node scripts/check-prerender.mjs",
     "ci": "npm run typecheck && npm test && npm run build:client && npm run build:server && npm run prerender && npm run check:prerender",
