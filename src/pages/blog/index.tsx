@@ -1,43 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Seo } from "../../components/Seo";
 import { Link } from "@tanstack/react-router";
 import { meta } from "../../content_option";
-import { getPosts, isGhostConfigured } from "../../services/ghostApi";
+import { posts } from "./posts";
 import type { GhostPost } from "@tryghost/content-api";
 
 export const Blog: React.FC = () => {
-  const [posts, setPosts] = useState<GhostPost[]>([]);
-  const [loading, setLoading] = useState<boolean>(
-    !isGhostConfigured ? false : true,
-  );
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!isGhostConfigured) return;
-
-    const fetchPosts = async () => {
-      try {
-        setLoading(true);
-        const data = await getPosts({ limit: 12 });
-        setPosts(data as GhostPost[]);
-        setError(null);
-      } catch {
-        setError("Failed to load blog posts. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-  }, []);
-
   const formatDate = (dateString: string): string => {
     const options: Intl.DateTimeFormatOptions = {
       year: "numeric",
       month: "long",
       day: "numeric",
     };
-    return new Date(dateString).toLocaleDateString(undefined, options);
+    return new Date(dateString).toLocaleDateString("en-US", { ...options, timeZone: "America/Toronto" });
   };
 
   const getExcerpt = (post: GhostPost): string => {
@@ -108,44 +83,7 @@ export const Blog: React.FC = () => {
               </div>
             </div>
 
-            {/* Loading State */}
-            {loading && (
-              <div className="flex flex-col items-center justify-center py-16">
-                <span className="loading loading-spinner loading-lg"></span>
-                <p className="mt-4 font-mono text-sm uppercase tracking-wider text-base-content/60">
-                  Loading posts...
-                </p>
-              </div>
-            )}
-
-            {/* Error State */}
-            {error && (
-              <div role="alert" className="alert alert-error mb-8">
-                <span>{error}</span>
-              </div>
-            )}
-
-            {/* Ghost Not Configured */}
-            {!isGhostConfigured && (
-              <div className="text-center py-16">
-                <h2 className="font-heading text-2xl font-bold uppercase tracking-tight text-base-content mb-4">
-                  Under Construction
-                </h2>
-                <p className="font-mono text-sm text-base-content/60">
-                  The blog is being set up. Check back soon.
-                </p>
-              </div>
-            )}
-
-            {/* No Posts */}
-            {isGhostConfigured && !loading && !error && posts.length === 0 && (
-              <div role="alert" className="alert alert-info mb-8">
-                <span>No blog posts available at the moment.</span>
-              </div>
-            )}
-
-            {/* Posts Grid */}
-            {!loading && !error && posts.length > 0 && (
+            {posts.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
                 {posts.map((post: GhostPost) => (
                   <div

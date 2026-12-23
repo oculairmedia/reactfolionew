@@ -39,8 +39,12 @@ jobs:
         run: npm test
 
       - name: Build and verify prerendered routes
+        env:
+          VITE_GHOST_URL: ${{ secrets.VITE_GHOST_URL }}
+          VITE_GHOST_KEY: ${{ secrets.VITE_GHOST_KEY }}
         run: |
           npm run build:client
           npm run build:server
           npm run prerender
           npm run check:prerender
+          node scripts/seo-check.mjs https://www.emmanuelu.com --dist build

@@ -6,13 +6,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUILD_DIR = path.join(__dirname, "..", "build");
 const SERVER_DIR = path.join(__dirname, "..", "build-server");
 // Keep this list aligned with the static routes in `src/app/routes.tsx`.
-// Dynamic routes still fetch their full content at runtime and therefore
-// continue to use Vercel's SPA fallback.
 const STATIC_ROUTES = [
   "/",
   "/portfolio",
   "/about",
   "/blog",
+  ...JSON.parse(fs.readFileSync(new URL('../src/pages/blog/posts.generated.json', import.meta.url), 'utf8'))
+    .map(post => `/blog/${post.slug}`),
   "/links",
   "/privacy",
   "/terms",
@@ -91,7 +91,7 @@ async function prerender() {
         `  ${url} — ${(htmlSize / 1024).toFixed(1)}KB of prerendered HTML`,
       );
     } catch (err) {
-      console.error(`  ${url} — FAILED (falling back to empty shell):`, err.message);
+      throw new Error(`Failed to render ${url}`, { cause: err });
     }
   }
 

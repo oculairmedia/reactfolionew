@@ -18,8 +18,11 @@ interface ContentNode {
  * with syntax highlighting while preserving the rest of the HTML content.
  */
 const BlogContent: React.FC<BlogContentProps> = ({ html, className = "" }) => {
+  const [enhance, setEnhance] = React.useState(false);
+  React.useEffect(() => setEnhance(true), []);
   const contentNodes = useMemo<ContentNode[]>(() => {
     if (!html) return [];
+    if (!enhance) return [{ type: "html", content: html }];
 
     const nodes: ContentNode[] = [];
 
@@ -115,7 +118,7 @@ const BlogContent: React.FC<BlogContentProps> = ({ html, className = "" }) => {
     });
 
     return nodes;
-  }, [html]);
+  }, [html, enhance]);
 
   return (
     <div className={`blog-article-content ${className}`}>

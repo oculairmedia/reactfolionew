@@ -1,0 +1,16 @@
+name: Production search check
+on: deployment_status
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/seo-check.mjs https://www.emmanuelu.com

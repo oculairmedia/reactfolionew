@@ -10,6 +10,8 @@ const routes = [
   "/portfolio",
   "/about",
   "/blog",
+  ...JSON.parse(fs.readFileSync(new URL('../src/pages/blog/posts.generated.json', import.meta.url), 'utf8'))
+    .map(post => `/blog/${post.slug}`),
   "/links",
   "/privacy",
   "/terms",
